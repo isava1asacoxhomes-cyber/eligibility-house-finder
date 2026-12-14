@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eligibility House Finder | See the homes you qualify for</title>
-  <meta name="claude:search" content="A home affordability checker. Enter yearly income, monthly debts, down payment and interest rate to see an estimated max home price and monthly payment, then browse sample homes tagged as fitting the budget or a stretch. Dark futuristic look with neon cyan and violet glow. Also known as a mortgage affordability calculator or home buyer price range tool.">
+  <meta name="claude:search" content="A home buyer tool with two checks. Paste a property address to see if it sits in a USDA eligible area using the official USDA map, then enter income, debts and down payment to see an estimated max home price and matching sample homes. Dark futuristic look with neon cyan and violet glow. Also known as a USDA eligibility lookup or mortgage affordability calculator.">
   <meta name="description" content="Enter your income, debts and down payment to see your estimated price range and the homes that fit it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 
   <header class="top">
     <div class="logo"><span class="logo-mark">◆</span> HOUSE<span class="accent">FINDER</span></div>
-    <nav><a href="#check">Check</a><a href="#homes">Homes</a></nav>
+    <nav><a href="#usda">USDA</a><a href="#check">Check</a><a href="#homes">Homes</a></nav>
   </header>
 
   <main>
@@ -27,6 +27,22 @@
       <h1>Find the homes<br><span class="accent">you qualify for.</span></h1>
       <p class="lead">Answer four quick questions. We estimate your price range and show homes that fit it.</p>
       <a class="btn" href="#check">Start my scan</a>
+    </section>
+
+    <section id="usda" class="panel">
+      <h2>USDA eligibility check</h2>
+      <p class="sub">Paste any home's address to see if it sits in a USDA eligible area. USDA loans can mean no down payment.</p>
+      <form id="usda-form" class="usda-row" novalidate>
+        <label class="usda-label">Property address
+          <div class="input-wrap"><input id="usda-address" type="text" autocomplete="street-address" placeholder="123 Main St, Madison, OH 44057"></div>
+        </label>
+        <button class="btn" type="submit" id="usda-btn">Check address</button>
+      </form>
+      <div id="usda-result" class="usda-result hidden" aria-live="polite">
+        <div id="usda-badge" class="usda-badge"></div>
+        <p id="usda-matched" class="usda-matched"></p>
+      </div>
+      <p class="fine">Uses USDA's official eligibility map and the U.S. Census address lookup. This checks the location only. The buyer's household income must also be under USDA limits. Confirm on the <a href="https://eligibility.sc.egov.usda.gov/eligibility/welcomeAction.do" target="_blank" rel="noopener">USDA eligibility site</a> before advising a client.</p>
     </section>
 
     <section id="check" class="panel">

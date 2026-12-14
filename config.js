@@ -16,5 +16,10 @@ window.SITE_CONFIG = {
   loanYears: 30,
 
   // Homes up to this much over the max price show as "Stretch".
-  stretchPercent: 0.10
+  stretchPercent: 0.10,
+
+  // USDA check: Census turns the address into a map point, USDA's map says if
+  // that point is inside an area that is NOT eligible.
+  censusGeocoderUrl: "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+  usdaIneligibleLayerUrl: "https://rdgdwe.sc.egov.usda.gov/arcgis/rest/services/Eligibility/Eligibility/MapServer/4"
 };

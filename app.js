@@ -172,6 +172,74 @@
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  // ---------- USDA address check ----------
+
+  // The Census lookup only allows browser calls through a script tag (JSONP).
+  var jsonpCount = 0;
+  function jsonp(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var name = "usdaCb" + Date.now() + (jsonpCount++);
+      var script = document.createElement("script");
+      var timer = setTimeout(function () { done(); reject(new Error("timeout")); }, timeoutMs);
+      function done() { clearTimeout(timer); delete window[name]; script.remove(); }
+      window[name] = function (data) { done(); resolve(data); };
+      script.onerror = function () { done(); reject(new Error("network")); };
+      script.src = url + "&callback=" + name;
+      document.body.appendChild(script);
+    });
+  }
+
+  function geocode(address) {
+    var url = cfg.censusGeocoderUrl + "?benchmark=Public_AR_Current&format=jsonp&address=" + encodeURIComponent(address);
+    return jsonp(url, 15000).then(function (d) {
+      var m = d && d.result && d.result.addressMatches;
+      return m && m.length ? { x: m[0].coordinates.x, y: m[0].coordinates.y, matched: m[0].matchedAddress } : null;
+    });
+  }
+
+  // True when the point falls inside a USDA "not eligible" area.
+  function inIneligibleArea(pt) {
+    var q = cfg.usdaIneligibleLayerUrl + "/query?f=json&returnCountOnly=true&geometryType=esriGeometryPoint" +
+      "&inSR=4326&spatialRel=esriSpatialRelIntersects&geometry=" + pt.x + "," + pt.y;
+    return fetch(q).then(function (r) {
+      if (!r.ok) throw new Error("usda " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (typeof d.count !== "number") throw new Error("usda bad reply");
+      return d.count > 0;
+    });
+  }
+
+  function showUsda(kind, text, matched) {
+    var badge = $("usda-badge");
+    badge.className = "usda-badge " + kind;
+    badge.textContent = text;
+    $("usda-matched").textContent = matched ? "Matched address: " + matched : "";
+    $("usda-result").classList.remove("hidden");
+  }
+
+  function runUsda(e) {
+    e.preventDefault();
+    var address = $("usda-address").value.trim();
+    if (address.length < 6) { showUsda("warn", "Please enter a full address with city and state."); return; }
+    var btn = $("usda-btn");
+    btn.disabled = true; btn.textContent = "Checking...";
+    showUsda("wait", "Checking USDA map...");
+    geocode(address)
+      .then(function (pt) {
+        if (!pt) { showUsda("warn", "We couldn't find that address. Check the spelling and include the city, state and ZIP."); return; }
+        return inIneligibleArea(pt).then(function (ineligible) {
+          if (ineligible) showUsda("no", "✕ Not in a USDA eligible area", pt.matched);
+          else showUsda("yes", "✓ In a USDA eligible area", pt.matched);
+        });
+      })
+      .catch(function () {
+        showUsda("warn", "The USDA or Census service didn't answer. Please try again in a minute, or use the USDA eligibility site below.");
+      })
+      .then(function () { btn.disabled = false; btn.textContent = "Check address"; });
+  }
+
+  $("usda-form").addEventListener("submit", runUsda);
   $("scan-form").addEventListener("submit", run);
   loadHomes();
 })();

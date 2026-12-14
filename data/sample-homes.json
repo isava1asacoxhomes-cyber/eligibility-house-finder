@@ -1,0 +1,14 @@
+[
+  { "id": "S1", "title": "Sample Colonial", "area": "Lakewood", "price": 189900, "beds": 3, "baths": 1.5, "sqft": 1450, "photo": "" },
+  { "id": "S2", "title": "Sample Bungalow", "area": "Parma", "price": 154500, "beds": 3, "baths": 1, "sqft": 1120, "photo": "" },
+  { "id": "S3", "title": "Sample Ranch", "area": "Euclid", "price": 119000, "beds": 2, "baths": 1, "sqft": 980, "photo": "" },
+  { "id": "S4", "title": "Sample Two Story", "area": "Cleveland Heights", "price": 229000, "beds": 4, "baths": 2, "sqft": 1980, "photo": "" },
+  { "id": "S5", "title": "Sample Cape Cod", "area": "Garfield Heights", "price": 109900, "beds": 3, "baths": 1, "sqft": 1210, "photo": "" },
+  { "id": "S6", "title": "Sample Townhome", "area": "Cleveland", "price": 174000, "beds": 2, "baths": 2.5, "sqft": 1300, "photo": "" },
+  { "id": "S7", "title": "Sample Split Level", "area": "Parma", "price": 205000, "beds": 4, "baths": 2, "sqft": 1750, "photo": "" },
+  { "id": "S8", "title": "Sample Craftsman", "area": "Lakewood", "price": 265000, "beds": 4, "baths": 2.5, "sqft": 2100, "photo": "" },
+  { "id": "S9", "title": "Sample Starter Home", "area": "Cleveland", "price": 89900, "beds": 3, "baths": 1, "sqft": 1050, "photo": "" },
+  { "id": "S10", "title": "Sample Brick Ranch", "area": "Euclid", "price": 139500, "beds": 3, "baths": 1.5, "sqft": 1320, "photo": "" },
+  { "id": "S11", "title": "Sample Tudor", "area": "Cleveland Heights", "price": 312000, "beds": 5, "baths": 3, "sqft": 2650, "photo": "" },
+  { "id": "S12", "title": "Sample Duplex Unit", "area": "Garfield Heights", "price": 132000, "beds": 2, "baths": 1, "sqft": 1000, "photo": "" }
+]

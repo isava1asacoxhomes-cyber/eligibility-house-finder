@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eligibility House Finder | See the homes you qualify for</title>
+  <meta name="description" content="Enter your income, debts and down payment to see your estimated price range and the homes that fit it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="glow glow-1" aria-hidden="true"></div>
+  <div class="glow glow-2" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="logo"><span class="logo-mark">◆</span> HOUSE<span class="accent">FINDER</span></div>
+    <nav><a href="#check">Check</a><a href="#homes">Homes</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Eligibility scan</p>
+      <h1>Find the homes<br><span class="accent">you qualify for.</span></h1>
+      <p class="lead">Answer four quick questions. We estimate your price range and show homes that fit it.</p>
+      <a class="btn" href="#check">Start my scan</a>
+    </section>
+
+    <section id="check" class="panel">
+      <h2>Your numbers</h2>
+      <form id="scan-form" novalidate>
+        <div class="fields">
+          <label>Yearly household income
+            <div class="input-wrap"><span>$</span><input id="income" type="number" min="0" step="1000" placeholder="75000" required></div>
+          </label>
+          <label>Monthly debt payments
+            <div class="input-wrap"><span>$</span><input id="debts" type="number" min="0" step="50" placeholder="400"></div>
+            <small>Car, student loans, credit card minimums</small>
+          </label>
+          <label>Down payment saved
+            <div class="input-wrap"><span>$</span><input id="down" type="number" min="0" step="500" placeholder="10000"></div>
+          </label>
+          <label>Interest rate
+            <div class="input-wrap"><input id="rate" type="number" min="0" max="20" step="0.125" value="6.5"><span>%</span></div>
+          </label>
+          <label>Bedrooms needed
+            <select id="beds">
+              <option value="0">Any</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3" selected>3+</option>
+              <option value="4">4+</option>
+            </select>
+          </label>
+          <label>Area
+            <select id="area"><option value="">All areas</option></select>
+          </label>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+        <button class="btn" type="submit">Run scan</button>
+      </form>
+    </section>
+
+    <section id="result" class="panel result hidden" aria-live="polite">
+      <p class="eyebrow">Estimated price range</p>
+      <div class="range"><span id="max-price">$0</span></div>
+      <div class="stats">
+        <div><span class="stat-label">Monthly payment</span><span id="monthly" class="stat">$0</span></div>
+        <div><span class="stat-label">Loan amount</span><span id="loan" class="stat">$0</span></div>
+        <div><span class="stat-label">Down payment</span><span id="down-pct" class="stat">0%</span></div>
+      </div>
+      <p class="fine">Payment includes principal, interest, estimated property tax, insurance, and mortgage insurance when the down payment is under 20%. This is an estimate, not a loan approval. Talk to a lender to get pre-approved.</p>
+    </section>
+
+    <section id="homes" class="homes hidden">
+      <div class="homes-head">
+        <h2>Matching homes <span id="match-count" class="count">0</span></h2>
+        <p id="source-note" class="source-note"></p>
+      </div>
+      <div id="home-grid" class="home-grid"></div>
+      <p id="no-homes" class="empty hidden">No homes match right now. Try a different area or fewer bedrooms.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Equal Housing Opportunity. Listing info is deemed reliable but not guaranteed. Estimates are for information only.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

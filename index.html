@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
@@ -34,13 +34,14 @@
       <p class="sub">Paste any home's address to see if it sits in a USDA eligible area. USDA loans can mean no down payment.</p>
       <form id="usda-form" class="usda-row" novalidate>
         <label class="usda-label">Property address
-          <div class="input-wrap"><input id="usda-address" type="text" autocomplete="street-address" placeholder="123 Main St, Madison, OH 44057"></div>
+          <div class="input-wrap"><input id="usda-address" type="text" autocomplete="street-address" placeholder="2685 Hale Rd, Painesville, OH"></div>
         </label>
         <button class="btn" type="submit" id="usda-btn">Check address</button>
       </form>
       <div id="usda-result" class="usda-result hidden" aria-live="polite">
         <div id="usda-badge" class="usda-badge"></div>
         <p id="usda-matched" class="usda-matched"></p>
+        <div id="usda-choices" class="usda-choices"></div>
       </div>
       <p class="fine">Uses USDA's official eligibility map and the U.S. Census address lookup. This checks the location only. The buyer's household income must also be under USDA limits. Confirm on the <a href="https://eligibility.sc.egov.usda.gov/eligibility/welcomeAction.do" target="_blank" rel="noopener">USDA eligibility site</a> before advising a client.</p>
     </section>
@@ -105,7 +106,7 @@
     <p>Equal Housing Opportunity. Listing info is deemed reliable but not guaranteed. Estimates are for information only.</p>
   </footer>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -189,11 +189,25 @@
     });
   }
 
+  // Returns every address the Census lookup matched (can be zero, one or several).
   function geocode(address) {
     var url = cfg.censusGeocoderUrl + "?benchmark=Public_AR_Current&format=jsonp&address=" + encodeURIComponent(address);
     return jsonp(url, 15000).then(function (d) {
-      var m = d && d.result && d.result.addressMatches;
-      return m && m.length ? { x: m[0].coordinates.x, y: m[0].coordinates.y, matched: m[0].matchedAddress } : null;
+      var m = (d && d.result && d.result.addressMatches) || [];
+      var seen = {};
+      return m.filter(function (a) {
+        if (seen[a.matchedAddress]) return false;
+        seen[a.matchedAddress] = true;
+        return true;
+      }).map(function (a) { return { x: a.coordinates.x, y: a.coordinates.y, matched: a.matchedAddress }; });
+    });
+  }
+
+  // If nothing matched and no state was typed, try again as an Ohio address.
+  function geocodeWithOhio(address) {
+    return geocode(address).then(function (list) {
+      if (list.length || /\b(OH|Ohio)\b/i.test(address)) return list;
+      return geocode(address + ", OH");
     });
   }
 
@@ -215,28 +229,66 @@
     badge.className = "usda-badge " + kind;
     badge.textContent = text;
     $("usda-matched").textContent = matched ? "Matched address: " + matched : "";
+    $("usda-choices").innerHTML = "";
     $("usda-result").classList.remove("hidden");
+  }
+
+  function setBusy(busy) {
+    var btn = $("usda-btn");
+    btn.disabled = busy;
+    btn.textContent = busy ? "Checking..." : "Check address";
+  }
+
+  function checkPoint(pt) {
+    setBusy(true);
+    showUsda("wait", "Checking USDA map...", pt.matched);
+    return inIneligibleArea(pt)
+      .then(function (ineligible) {
+        if (ineligible) showUsda("no", "✕ Not in a USDA eligible area", pt.matched);
+        else showUsda("yes", "✓ In a USDA eligible area", pt.matched);
+      })
+      .catch(serviceDown)
+      .then(function () { setBusy(false); });
+  }
+
+  function serviceDown() {
+    showUsda("warn", "The USDA or Census service didn't answer. Please try again in a minute, or use the USDA eligibility site below.");
+  }
+
+  // Several matches: let the person pick the right one instead of guessing.
+  function showChoices(list) {
+    showUsda("warn", "We found " + list.length + " matching addresses. Click the right one:");
+    var box = $("usda-choices");
+    list.slice(0, 8).forEach(function (pt) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "usda-choice";
+      b.textContent = pt.matched;
+      b.addEventListener("click", function () {
+        $("usda-address").value = pt.matched;
+        checkPoint(pt);
+      });
+      box.appendChild(b);
+    });
   }
 
   function runUsda(e) {
     e.preventDefault();
     var address = $("usda-address").value.trim();
-    if (address.length < 6) { showUsda("warn", "Please enter a full address with city and state."); return; }
-    var btn = $("usda-btn");
-    btn.disabled = true; btn.textContent = "Checking...";
-    showUsda("wait", "Checking USDA map...");
-    geocode(address)
-      .then(function (pt) {
-        if (!pt) { showUsda("warn", "We couldn't find that address. Check the spelling and include the city, state and ZIP."); return; }
-        return inIneligibleArea(pt).then(function (ineligible) {
-          if (ineligible) showUsda("no", "✕ Not in a USDA eligible area", pt.matched);
-          else showUsda("yes", "✓ In a USDA eligible area", pt.matched);
-        });
+    if (address.length < 6) { showUsda("warn", "Please enter the street address, plus the city if you know it."); return; }
+    setBusy(true);
+    showUsda("wait", "Looking up address...");
+    geocodeWithOhio(address)
+      .then(function (list) {
+        if (!list.length) {
+          showUsda("warn", "We couldn't find that address. Check the spelling and add the city, like: 2685 Hale Rd, Painesville, OH");
+          setBusy(false);
+          return;
+        }
+        if (list.length > 1) { showChoices(list); setBusy(false); return; }
+        return checkPoint(list[0]);
       })
-      .catch(function () {
-        showUsda("warn", "The USDA or Census service didn't answer. Please try again in a minute, or use the USDA eligibility site below.");
-      })
-      .then(function () { btn.disabled = false; btn.textContent = "Check address"; });
+      .catch(function () { serviceDown(); setBusy(false); });
   }
 
   $("usda-form").addEventListener("submit", runUsda);

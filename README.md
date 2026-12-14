@@ -17,3 +17,6 @@ Set `listingsUrl` in `config.js` to the helper that returns homes in the same sh
 
 ## WordPress version
 `wordpress/checker-block.html` is the same price checker as one paste-in block for a WordPress "Custom HTML" block. Put a Shortcode block under it with the Showcase IDX hotsheet shortcode to show listings.
+
+## USDA badge for Showcase listings
+`wordpress/usda-badge.html` adds a green "USDA ELIGIBLE AREA" ribbon to Showcase IDX search cards and a badge on listing pages when the address is in a USDA eligible area (Census geocoder + USDA ineligible-area map). Paste it into a site-wide footer code spot (Elementor Custom Code or WPCode). Results are cached in the visitor's browser for 30 days.

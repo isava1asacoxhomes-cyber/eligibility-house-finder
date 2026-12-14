@@ -14,3 +14,6 @@ A visitor enters income, monthly debts, down payment and rate. The site shows th
 
 ## Connecting the IDX feed
 Set `listingsUrl` in `config.js` to the helper that returns homes in the same shape as `data/sample-homes.json`. If the feed fails, the site falls back to the sample homes.
+
+## WordPress version
+`wordpress/checker-block.html` is the same price checker as one paste-in block for a WordPress "Custom HTML" block. Put a Shortcode block under it with the Showcase IDX hotsheet shortcode to show listings.

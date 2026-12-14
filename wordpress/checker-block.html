@@ -1,0 +1,81 @@
+<!-- Eligibility House Finder: paste into a WordPress "Custom HTML" block -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+#ehf{--c:#00f0ff;--v:#a259ff;--p:#ff3df2;--t:#e8ecff;--m:#8a93b8;--l:rgba(0,240,255,.2);all:initial;display:block;font-family:Inter,system-ui,sans-serif;color:var(--t);background:radial-gradient(ellipse at 20% 0%,rgba(162,89,255,.35),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(0,240,255,.25),transparent 55%),#05060f;border:1px solid var(--l);border-radius:24px;padding:clamp(22px,5vw,48px);line-height:1.5;box-sizing:border-box;max-width:1100px;margin:0 auto}
+#ehf *{box-sizing:border-box;font-family:inherit}
+#ehf .ehf-eye{font-family:Orbitron,sans-serif;text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--c);margin:0 0 10px;text-align:center}
+#ehf h2{text-transform:none;letter-spacing:normal;font-family:Orbitron,sans-serif;font-size:clamp(26px,5vw,44px);line-height:1.15;margin:0 0 12px;text-align:center;color:var(--t)}
+#ehf .ehf-g{background:linear-gradient(90deg,var(--c),var(--v),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+#ehf .ehf-lead{color:var(--m);text-align:center;margin:0 auto 28px;max-width:520px;font-size:17px}
+#ehf .ehf-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:20px}
+#ehf label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--m)}
+#ehf .ehf-in{display:flex;align-items:center;gap:6px;padding:0 14px;border:1px solid var(--l);border-radius:12px;background:rgba(0,0,0,.4);color:var(--c)}
+#ehf .ehf-in:focus-within{border-color:var(--c);box-shadow:0 0 14px rgba(0,240,255,.3)}
+#ehf input{flex:1;width:100%;background:transparent!important;border:0!important;outline:0!important;color:var(--t)!important;font-size:17px;padding:12px 0!important;margin:0;box-shadow:none!important;height:auto}
+#ehf button{text-transform:none;cursor:pointer;border:1px solid var(--c);background:linear-gradient(90deg,rgba(0,240,255,.15),rgba(162,89,255,.15));color:var(--t);font-weight:600;font-size:16px;letter-spacing:.04em;padding:14px 34px;border-radius:999px;box-shadow:0 0 20px rgba(0,240,255,.25);transition:.2s}
+#ehf button:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(0,240,255,.5)}
+#ehf .ehf-err{color:var(--p);min-height:1.2em;margin:0 0 10px}
+#ehf .ehf-r{display:none;margin-top:28px;padding-top:28px;border-top:1px solid var(--l);text-align:center}
+#ehf .ehf-max{font-family:Orbitron,sans-serif;font-size:clamp(30px,6vw,52px);text-shadow:0 0 24px rgba(0,240,255,.5);margin:4px 0 20px}
+#ehf .ehf-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:16px}
+#ehf .ehf-s div{border:1px solid var(--l);border-radius:14px;padding:14px;background:rgba(0,0,0,.3)}
+#ehf .ehf-s span{display:block;color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+#ehf .ehf-s b{font-family:Orbitron,sans-serif;font-size:20px;color:var(--c);font-weight:500}
+#ehf .ehf-fine{color:var(--m);font-size:13px;max-width:640px;margin:0 auto 18px}
+#ehf .ehf-go{color:var(--c);text-decoration:none;font-weight:600}
+</style>
+
+<div id="ehf">
+  <p class="ehf-eye">Eligibility scan</p>
+  <h2>Find out what<br><span class="ehf-g">you qualify for.</span></h2>
+  <p class="ehf-lead">Answer four quick questions to see your estimated price range.</p>
+  <form id="ehf-form" novalidate>
+    <div class="ehf-f">
+      <label>Yearly household income<div class="ehf-in">$<input id="ehf-inc" type="number" min="0" placeholder="75000"></div></label>
+      <label>Monthly debt payments<div class="ehf-in">$<input id="ehf-debt" type="number" min="0" placeholder="400"></div></label>
+      <label>Down payment saved<div class="ehf-in">$<input id="ehf-down" type="number" min="0" placeholder="10000"></div></label>
+      <label>Interest rate<div class="ehf-in"><input id="ehf-rate" type="number" min="0" max="20" step="0.125" value="6.5">%</div></label>
+    </div>
+    <p class="ehf-err" id="ehf-err" role="alert"></p>
+    <button type="submit">Run scan</button>
+  </form>
+  <div class="ehf-r" id="ehf-r" aria-live="polite">
+    <p class="ehf-eye">Estimated price range</p>
+    <div class="ehf-max" id="ehf-max"></div>
+    <div class="ehf-s">
+      <div><span>Monthly payment</span><b id="ehf-mo"></b></div>
+      <div><span>Loan amount</span><b id="ehf-loan"></b></div>
+      <div><span>Down payment</span><b id="ehf-pct"></b></div>
+    </div>
+    <p class="ehf-fine">Includes principal, interest, estimated property tax, insurance, and mortgage insurance when the down payment is under 20%. This is an estimate, not a loan approval. Talk to a lender to get pre-approved.</p>
+    <a class="ehf-go" href="#ehf-homes">See featured homes below ↓</a>
+  </div>
+</div>
+<div id="ehf-homes"></div>
+
+<script>
+(function(){
+  // Settings: yearly tax, insurance and mortgage insurance as a share of price; lender limits.
+  var TAX=0.022, INS=0.004, PMI=0.006, HOUSING=0.28, ALLDEBT=0.36, YEARS=30;
+  var $=function(id){return document.getElementById(id)};
+  var n=function(id){var v=parseFloat($(id).value);return isNaN(v)?0:v};
+  var usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  $('ehf-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var inc=n('ehf-inc'),debt=n('ehf-debt'),down=n('ehf-down'),rate=n('ehf-rate');
+    if(inc<=0){$('ehf-err').textContent='Please enter your yearly household income.';return}
+    var mi=inc/12,budget=Math.min(mi*HOUSING,mi*ALLDEBT-debt);
+    if(budget<=0){$('ehf-err').textContent='Your monthly debts are too high for an estimate right now. A lender can help you look at options.';$('ehf-r').style.display='none';return}
+    $('ehf-err').textContent='';
+    var r=rate/1200,k=YEARS*12,f=r?r*Math.pow(1+r,k)/(Math.pow(1+r,k)-1):1/k,t=(TAX+INS)/12;
+    var solve=function(p){return (budget+(f+p)*down)/(f+p+t)};
+    var price=solve(0); if(down/price<0.2) price=solve(PMI/12); price=Math.max(price,down);
+    var pm=down/price<0.2?PMI/12:0, loan=Math.max(price-down,0);
+    $('ehf-max').textContent='Up to '+usd.format(Math.floor(price/1000)*1000);
+    $('ehf-mo').textContent=usd.format((f+pm)*loan+t*price);
+    $('ehf-loan').textContent=usd.format(loan);
+    $('ehf-pct').textContent=(down/price*100).toFixed(1)+'%';
+    $('ehf-r').style.display='block';
+  });
+})();
+</script>

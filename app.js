@@ -149,7 +149,6 @@
     if (res.maxPrice <= 0) {
       $("form-error").textContent = "Your monthly debts are too high for a home loan estimate right now. A lender can help you look at options.";
       $("result").classList.add("hidden");
-      $("homes").classList.add("hidden");
       return;
     }
 
@@ -159,7 +158,7 @@
     $("down-pct").textContent = (res.downPct * 100).toFixed(1) + "%";
     $("result").classList.remove("hidden");
 
-    $("cta-price").textContent = "up to " + money.format(res.maxPrice) + " ";
+    $("cta-price").textContent = "Tip: set the max price to " + money.format(res.maxPrice) + " in the search below.";
     $("homes").classList.remove("hidden");
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -222,7 +221,6 @@
     badge.textContent = text;
     $("usda-matched").textContent = matched ? "Matched address: " + matched : "";
     $("usda-choices").innerHTML = "";
-    $("usda-ask").classList.toggle("hidden", kind !== "yes");
     $("usda-result").classList.remove("hidden");
   }
 
@@ -283,6 +281,123 @@
       })
       .catch(function () { serviceDown(); setBusy(false); });
   }
+
+
+  // ---------- Bulk USDA check ----------
+
+  var bulkResults = [];
+  var bulkRunning = false;
+
+  function bulkLines() {
+    var seen = {};
+    return $("bulk-input").value.split(/\r?\n/).map(function (l) {
+      return l.replace(/\t+/g, ", ").replace(/\s+/g, " ").replace(/^[,\s]+|[,\s]+$/g, "");
+    }).filter(function (l) {
+      var k = l.toLowerCase();
+      if (l.length < 6 || seen[k]) return false;
+      seen[k] = true;
+      return true;
+    }).slice(0, 300);
+  }
+
+  function bulkOne(address, tries) {
+    return geocodeWithOhio(address).then(function (list) {
+      if (!list.length) return { kind: "warn", text: "Not found", matched: "" };
+      if (list.length > 1) return { kind: "warn", text: "Needs city or ZIP", matched: list.length + " matches" };
+      return inIneligibleArea(list[0]).then(function (bad) {
+        return bad ? { kind: "no", text: "Not eligible", matched: list[0].matched }
+                   : { kind: "yes", text: "Eligible", matched: list[0].matched };
+      });
+    }).catch(function () {
+      if (tries < 1) return new Promise(function (r) { setTimeout(r, 2000); }).then(function () { return bulkOne(address, tries + 1); });
+      return { kind: "warn", text: "Service busy, try again", matched: "" };
+    });
+  }
+
+  function bulkSummary(done, total) {
+    var c = { yes: 0, no: 0, warn: 0 };
+    bulkResults.forEach(function (r) { if (r) c[r.kind]++; });
+    $("bulk-summary").textContent = (done < total ? "Checking " + done + " of " + total + "... " : "Done. ") +
+      c.yes + " eligible, " + c.no + " not eligible" + (c.warn ? ", " + c.warn + " need a look" : "") + ".";
+  }
+
+  function runBulk() {
+    if (bulkRunning) return;
+    var lines = bulkLines();
+    if (!lines.length) { $("bulk-summary").textContent = "Paste at least one address first."; return; }
+    bulkRunning = true;
+    $("bulk-btn").disabled = true;
+    $("bulk-btn").textContent = "Checking...";
+    bulkResults = lines.map(function () { return null; });
+    var body = $("bulk-rows");
+    body.innerHTML = "";
+    var rows = lines.map(function (a, i) {
+      var tr = document.createElement("tr");
+      [String(i + 1), a, "Waiting...", ""].forEach(function (t) {
+        var td = document.createElement("td"); td.textContent = t; tr.appendChild(td);
+      });
+      tr.children[2].className = "bulk-res wait";
+      body.appendChild(tr);
+      return tr;
+    });
+    $("bulk-wrap").classList.remove("hidden");
+    var next = 0, done = 0;
+    bulkSummary(0, lines.length);
+    function worker() {
+      if (next >= lines.length) return Promise.resolve();
+      var i = next++;
+      return bulkOne(lines[i], 0).then(function (r) {
+        bulkResults[i] = r;
+        rows[i].children[2].textContent = (r.kind === "yes" ? "\u2713 " : r.kind === "no" ? "\u2715 " : "") + r.text;
+        rows[i].children[2].className = "bulk-res " + r.kind;
+        rows[i].children[3].textContent = r.matched;
+        done++;
+        bulkSummary(done, lines.length);
+        return worker();
+      });
+    }
+    Promise.all([worker(), worker(), worker()]).then(function () {
+      bulkRunning = false;
+      $("bulk-btn").disabled = false;
+      $("bulk-btn").textContent = "Check all";
+      $("bulk-copy").classList.remove("hidden");
+      $("bulk-clear").classList.remove("hidden");
+      bulkLast = lines;
+    });
+  }
+
+  var bulkLast = [];
+  function copyBulk() {
+    var clean = function (t) { return String(t).replace(/[\t\n]/g, " "); };
+    var text = ["Address\tUSDA result\tMatched address"].concat(bulkLast.map(function (a, i) {
+      var r = bulkResults[i] || { text: "", matched: "" };
+      return clean(a) + "\t" + clean(r.text) + "\t" + clean(r.matched);
+    })).join("\n");
+    var btn = $("bulk-copy");
+    var ok = function () { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy results"; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function () { fallbackCopy(text); ok(); });
+    } else { fallbackCopy(text); ok(); }
+  }
+  function fallbackCopy(text) {
+    var t = document.createElement("textarea");
+    t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    t.remove();
+  }
+  function clearBulk() {
+    if (bulkRunning) return;
+    $("bulk-input").value = "";
+    $("bulk-rows").innerHTML = "";
+    $("bulk-wrap").classList.add("hidden");
+    $("bulk-copy").classList.add("hidden");
+    $("bulk-clear").classList.add("hidden");
+    $("bulk-summary").textContent = "";
+  }
+
+  $("bulk-btn").addEventListener("click", runBulk);
+  $("bulk-copy").addEventListener("click", copyBulk);
+  $("bulk-clear").addEventListener("click", clearBulk);
 
   $("usda-form").addEventListener("submit", runUsda);
   $("scan-form").addEventListener("submit", run);

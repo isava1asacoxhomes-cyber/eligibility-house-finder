@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eligibility House Finder | See the homes you qualify for</title>
-  <meta name="claude:search" content="A home buyer tool with two checks. Paste a property address to see if it sits in a USDA eligible area using the official USDA map, then enter income, debts and down payment to see an estimated max home price and a link to real homes for sale. Dark futuristic look with neon cyan and violet glow. Also known as a USDA eligibility lookup or mortgage affordability calculator.">
+  <meta name="claude:search" content="A home buyer tool with two checks. Paste a property address to see if it sits in a USDA eligible area using the official USDA map, then enter income, debts and down payment to see an estimated max home price plus a bulk USDA check for a pasted list of addresses and a window of live MLS listings. Dark futuristic look with neon cyan and violet glow. Also known as a USDA eligibility lookup or mortgage affordability calculator.">
   <meta name="description" content="Enter your income, debts and down payment to see your estimated price range and the homes that fit it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
@@ -18,15 +18,15 @@
 
   <header class="top">
     <div class="logo"><span class="logo-mark">◆</span> HOUSE<span class="accent">FINDER</span></div>
-    <nav><a href="#usda">USDA</a><a href="#check">Check</a><a href="#homes">Homes</a></nav>
+    <nav><a href="#usda">USDA</a><a href="#bulk">Bulk</a><a href="#check">Price</a><a href="#homes">Listings</a></nav>
   </header>
 
   <main>
     <section class="hero">
       <p class="eyebrow">Eligibility scan</p>
       <h1>Find the homes<br><span class="accent">you qualify for.</span></h1>
-      <p class="lead">Answer four quick questions. We estimate your price range and show homes that fit it.</p>
-      <a class="btn" href="#check">Start my scan</a>
+      <p class="lead">Check USDA eligibility for one address or a whole list, estimate a buyer's price range, and browse live MLS listings. All in one place.</p>
+      <a class="btn" href="#usda">Start checking</a>
     </section>
 
     <section id="usda" class="panel">
@@ -41,10 +41,28 @@
       <div id="usda-result" class="usda-result hidden" aria-live="polite">
         <div id="usda-badge" class="usda-badge"></div>
         <p id="usda-matched" class="usda-matched"></p>
-        <a id="usda-ask" class="btn usda-ask hidden" href="https://asacoxhomes.com/contact/" target="_blank" rel="noopener">Ask about USDA</a>
         <div id="usda-choices" class="usda-choices"></div>
       </div>
       <p class="fine">Uses USDA's official eligibility map and the U.S. Census address lookup. This checks the location only. The buyer's household income must also be under USDA limits. Confirm on the <a href="https://eligibility.sc.egov.usda.gov/eligibility/welcomeAction.do" target="_blank" rel="noopener">USDA eligibility site</a> before advising a client.</p>
+    </section>
+
+    <section id="bulk" class="panel">
+      <h2>Bulk USDA check</h2>
+      <p class="sub">Paste a list of addresses, one per line. You can copy them straight from the MLS. We check every one.</p>
+      <textarea id="bulk-input" rows="8" placeholder="2685 Hale Rd, Painesville, OH 44077&#10;19477 County Road 18, Warsaw, OH 43844&#10;1 Public Sq, Cleveland, OH 44113"></textarea>
+      <div class="bulk-actions">
+        <button class="btn" type="button" id="bulk-btn">Check all</button>
+        <button class="btn ghost hidden" type="button" id="bulk-copy">Copy results</button>
+        <button class="btn ghost hidden" type="button" id="bulk-clear">Clear</button>
+      </div>
+      <p id="bulk-summary" class="bulk-summary" aria-live="polite"></p>
+      <div class="bulk-wrap hidden" id="bulk-wrap">
+        <table class="bulk-table">
+          <thead><tr><th>#</th><th>Address</th><th>Result</th><th>Matched address</th></tr></thead>
+          <tbody id="bulk-rows"></tbody>
+        </table>
+      </div>
+      <p class="fine">Up to 300 addresses at a time. "Copy results" copies a table you can paste right into Google Sheets. Add the city or ZIP to any address marked "Needs city or ZIP".</p>
     </section>
 
     <section id="check" class="panel">
@@ -81,11 +99,13 @@
       <p class="fine">Payment includes principal, interest, estimated property tax, insurance, and mortgage insurance when the down payment is under 20%. This is an estimate, not a loan approval. Talk to a lender to get pre-approved.</p>
     </section>
 
-    <section id="homes" class="panel homes-cta hidden">
-      <h2>Ready to see real homes?</h2>
-      <p class="sub">Browse homes for sale <span id="cta-price"></span>on our listings page. Homes in USDA eligible areas show a green <strong>USDA Eligible Area</strong> badge.</p>
-      <a class="btn" href="https://asacoxhomes.com/properties/" target="_blank" rel="noopener">See real homes for sale</a>
-      <p class="fine">Tip: set the max price on the listings page to match your estimate.</p>
+    <section id="homes" class="panel listings">
+      <div class="homes-head">
+        <h2>Live listings</h2>
+        <p id="cta-price" class="source-note"></p>
+      </div>
+      <p class="sub">Real MLS listings. Homes in USDA eligible areas show a green <strong>USDA Eligible Area</strong> ribbon.</p>
+      <iframe id="listings-frame" class="listings-frame" title="Live MLS listings" src="https://asacoxhomes.com/properties/" loading="lazy"></iframe>
     </section>
   </main>
 
@@ -93,7 +113,7 @@
     <p>Equal Housing Opportunity. Listing info is deemed reliable but not guaranteed. Estimates are for information only.</p>
   </footer>
 
-  <script src="config.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

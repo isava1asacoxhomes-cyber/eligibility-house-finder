@@ -218,6 +218,10 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 .o2 .ring { border-color: rgba(162,89,255,.5); animation-duration: 5.5s; animation-direction: reverse; }
 .o3 .ring { border-color: rgba(255,61,242,.42); animation-duration: 7s; }
 .electron { position: absolute; top: -10px; left: 50%; width: 20px; height: 20px; margin-left: -10px; transform-style: preserve-3d; transform: rotateX(-90deg); }
+.electron::before, .electron::after { content: ""; position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: radial-gradient(circle, rgba(0,240,255,.75) 0 22%, rgba(0,240,255,.35) 42%, transparent 70%); pointer-events: none; }
+.o2 .electron::before, .o2 .electron::after { background: radial-gradient(circle, rgba(162,89,255,.8) 0 22%, rgba(162,89,255,.38) 42%, transparent 70%); }
+.o3 .electron::before, .o3 .electron::after { background: radial-gradient(circle, rgba(255,61,242,.75) 0 22%, rgba(255,61,242,.35) 42%, transparent 70%); }
+.electron::after { transform: rotateY(90deg); }
 .cube { position: absolute; inset: 0; transform-style: preserve-3d; animation: cube-spin 3s linear infinite; }
 .o2 .cube { animation-duration: 3.8s; animation-direction: reverse; }
 .o3 .cube { animation-duration: 4.6s; }

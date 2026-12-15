@@ -180,3 +180,30 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 @media (max-width:640px){.bulk-table th:nth-child(4),.bulk-table td:nth-child(4){display:none}.listings-frame{height:80vh}}
 @media (max-width:520px){nav a{margin-left:12px;font-size:.85rem}}
 @media (max-width:400px){nav a{margin-left:9px;font-size:.8rem}}
+
+/* Left side tabs */
+.top-tag{font-family:"Orbitron",sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;max-width:1440px;margin:0 auto;padding:32px 4vw 60px}
+.layout main{max-width:none;margin:0;padding:0}
+.side{position:sticky;top:96px;align-self:start}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:600 1rem "Inter",sans-serif;transition:border-color .2s,box-shadow .2s,background .2s}
+.tab:hover{border-color:rgba(0,240,255,.5)}
+.tab.active{border-color:var(--cyan);background:linear-gradient(90deg,rgba(0,240,255,.16),rgba(162,89,255,.12));box-shadow:0 0 22px rgba(0,240,255,.25)}
+.tab-ico{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);color:var(--cyan);font-weight:700}
+.tab.active .tab-ico{border-color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+.tab-txt{display:flex;flex-direction:column;line-height:1.25}
+.tab-txt small{color:var(--muted);font-weight:400;font-size:.8rem;margin-top:2px}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.to-listings{text-align:center;margin:22px 0 4px}
+.to-listings .fine{margin-top:10px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:18px;padding-top:16px}
+  .side{position:sticky;top:64px;z-index:5;background:rgba(5,6,15,.85);backdrop-filter:blur(12px);margin:0 -4vw;padding:8px 4vw}
+  .tabs{flex-direction:row;gap:8px}
+  .tab{flex:1;flex-direction:column;gap:4px;padding:10px 6px;text-align:center;font-size:.78rem}
+  .tab-ico{flex:none;width:28px;height:28px}
+  .tab-txt small{display:none}
+  .top-tag{display:none}
+}

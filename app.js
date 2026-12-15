@@ -84,6 +84,7 @@
     $("result").classList.remove("hidden");
 
     $("cta-price").textContent = "Tip: set the max price to " + money.format(res.maxPrice) + " in the search below.";
+    $("price-tip").textContent = "In Live Listings, set the max price to " + money.format(res.maxPrice) + ".";
     $("homes").classList.remove("hidden");
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -323,6 +324,31 @@
   $("bulk-btn").addEventListener("click", runBulk);
   $("bulk-copy").addEventListener("click", copyBulk);
   $("bulk-clear").addEventListener("click", clearBulk);
+
+
+  // ---------- Tabs ----------
+
+  // Old links (#bulk, #check, #homes ...) still open the right tab.
+  var tabOf = { usda: "usda", bulk: "usda", price: "price", check: "price", result: "price", listings: "listings", homes: "listings" };
+  function showTab(name, push) {
+    name = tabOf[name] || "usda";
+    document.querySelectorAll(".tab").forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-pane").forEach(function (p) {
+      p.classList.toggle("active", p.id === "tab-" + name);
+    });
+    if (push && history.replaceState) history.replaceState(null, "", "#" + name);
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.addEventListener("click", function () { showTab(b.getAttribute("data-tab"), true); });
+  });
+  $("go-listings").addEventListener("click", function () { showTab("listings", true); });
+  window.addEventListener("hashchange", function () { showTab(location.hash.slice(1)); });
+  showTab(location.hash.slice(1));
 
   $("usda-form").addEventListener("submit", runUsda);
   $("scan-form").addEventListener("submit", run);

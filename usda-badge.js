@@ -17,7 +17,7 @@
   if (agent) {
     document.documentElement.className += " usda-agent-mode";
     var as = document.createElement("style");
-    as.textContent = ".usda-agent-mode header.elementor-location-header,.usda-agent-mode footer.elementor-location-footer,.usda-agent-mode .onetap-container-toggle,.usda-agent-mode #onetap-toolbar-panel,.usda-agent-mode #ast-scroll-top,.usda-agent-mode .usda-ok-btn{display:none!important}.usda-agent-mode .site-content article.page{padding-top:0!important}.usda-agent-mode .sidx-main-app-body{padding-top:12px!important}.usda-agent-mode .sidx-search-grid__map{display:none!important}.usda-agent-mode .sidx-search-result-grid-item:not([data-usda=yes]),.usda-agent-mode .sidx-search-result-list-item:not([data-usda=yes]){display:none!important}.usda-agent-mode .sidx-grid>*:has(.sidx-search-result-grid-item):not(:has(.sidx-search-result-grid-item[data-usda=yes])){display:none!important}#usda-agent-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:12px;background:#0b0f1c;color:#e8ecff;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);border:1px solid #1f9d55}#usda-agent-bar.busy{border-color:#ffb547}#usda-agent-bar.none{border-color:#e74c3c}";
+    as.textContent = ".usda-agent-mode header.elementor-location-header,.usda-agent-mode footer.elementor-location-footer,.usda-agent-mode .onetap-container-toggle,.usda-agent-mode #onetap-toolbar-panel,.usda-agent-mode #ast-scroll-top,.usda-agent-mode .usda-ok-btn{display:none!important}.usda-agent-mode .site-content article.page{padding-top:0!important}.usda-agent-mode .sidx-main-app-body{padding-top:12px!important}.usda-agent-mode .sidx-search-grid__map{display:none!important}html.usda-agent-mode,.usda-agent-mode body,.usda-agent-mode .site,.usda-agent-mode .site-content,.usda-agent-mode .ast-container,.usda-agent-mode .content-area,.usda-agent-mode .site-main,.usda-agent-mode article,.usda-agent-mode .entry-content,.usda-agent-mode .sidx-main-app-body{background:#0b0f1c!important;color:#e8ecff!important}.usda-agent-mode .sidx-container,.usda-agent-mode .sidx-container *{color:inherit!important;border-color:rgba(0,240,255,.18)!important}.usda-agent-mode .sidx-container{color:#e8ecff!important}.usda-agent-mode .sidx-disclaimer,.usda-agent-mode .sidx-mls-info,.usda-agent-mode .sidx-info-title,.usda-agent-mode small{opacity:.65}.usda-agent-mode .sidx-search-result-grid-item,.usda-agent-mode .sidx-search-result-list-item,.usda-agent-mode .sidx-content,.usda-agent-mode .sidx-details-table-item,.usda-agent-mode .mortgage-calculator,.usda-agent-mode .sidx-floating-menu,.usda-agent-mode .sidx-sort-menu-selection,.usda-agent-mode .sidx-suggestions-input,.usda-agent-mode .sidx-social-search-box,.usda-agent-mode .sidx-walkscore-iframe-cover{background:#121731!important}.usda-agent-mode .sidx-search-result-grid-item{border:1px solid rgba(0,240,255,.22)!important;border-radius:14px!important;overflow:hidden;box-shadow:0 0 18px rgba(0,0,0,.35)}.usda-agent-mode .sidx-search-result-grid-item:hover{border-color:#00f0ff!important;box-shadow:0 0 22px rgba(0,240,255,.25)}.usda-agent-mode .sidx-gallery-position,.usda-agent-mode .sidx-menu-item.sidx-selected{background:#1a2142!important}.usda-agent-mode .sidx-container input,.usda-agent-mode .sidx-container select,.usda-agent-mode .sidx-container textarea{background:#070914!important;color:#e8ecff!important;border:1px solid rgba(0,240,255,.3)!important}.usda-agent-mode .sidx-container input::placeholder,.usda-agent-mode .sidx-container textarea::placeholder{color:#8a93b8!important}.usda-agent-mode .sidx-field{background:#121731!important;border:1px solid rgba(0,240,255,.35)!important}.usda-agent-mode .sidx-actions,.usda-agent-mode .sidx-save-search-pill,.usda-agent-mode .sidx-primary,.usda-agent-mode .sidx-container button.sidx-primary{background:linear-gradient(90deg,rgba(0,240,255,.22),rgba(162,89,255,.22))!important;border:1px solid #00f0ff!important;color:#e8ecff!important}.usda-agent-mode .sidx-container a{color:inherit!important}.usda-agent-mode .sidx-header-link a:hover,.usda-agent-mode .sidx-container a:hover{color:#00f0ff!important}.usda-agent-mode .sidx-ribbon,.usda-agent-mode .usda-ok-badge{color:#fff!important}.usda-agent-mode .sidx-search-result-grid-item:not([data-usda=yes]),.usda-agent-mode .sidx-search-result-list-item:not([data-usda=yes]){display:none!important}.usda-agent-mode .sidx-grid>*:has(.sidx-search-result-grid-item):not(:has(.sidx-search-result-grid-item[data-usda=yes])){display:none!important}#usda-agent-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:12px;background:#0b0f1c;color:#e8ecff;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);border:1px solid #1f9d55}#usda-agent-bar.busy{border-color:#ffb547}#usda-agent-bar.none{border-color:#e74c3c}";
     document.head.appendChild(as);
   }
   // Badge styles
@@ -173,6 +173,20 @@
     el.textContent = msg;
   }
 
+  // Agent tool: turn any leftover white or light box dark (dropdowns, pop-ups, new parts).
+  function darkSweep() {
+    if (!agent) return;
+    document.querySelectorAll(".sidx-container *, .sidx-container").forEach(function (e) {
+      if (e.hasAttribute("data-usda-dark") || e.tagName === "IMG" || e.tagName === "svg" || e.tagName === "CANVAS") return;
+      var m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).backgroundColor);
+      if (!m || (m[4] !== undefined && +m[4] < 0.5)) return;
+      if (+m[1] > 185 && +m[2] > 185 && +m[3] > 185) {
+        e.setAttribute("data-usda-dark", "1");
+        e.style.setProperty("background-color", +m[1] > 245 ? "#121731" : "#1a2142", "important");
+      }
+    });
+  }
+
   function scan() {
     document.querySelectorAll(".sidx-search-result-grid-item, .sidx-search-result-list-item").forEach(function (card) {
       // Re-check if Showcase reused this card for a different home.
@@ -184,6 +198,7 @@
       if (io && !agent) io.observe(card); else cardJob(card);
     });
     bar();
+    darkSweep();
     listingPage();
   }
 

@@ -92,30 +92,39 @@
     } });
   }
 
-  var listingPath = "";
+  // Listing page: remember the answer for this page and (re)place the badge
+  // whenever Showcase redraws the page.
+  var lp = { path: "", result: null, tries: 0 };
+  function placeBadge() {
+    if (lp.path !== location.pathname || lp.result !== true || document.querySelector(".usda-ok-wrap")) return;
+    var h = document.querySelector(".sidx-address-1");
+    if (!h) return;
+    var spot = h.closest("h1") || h;
+    var b = document.createElement("div");
+    b.className = "usda-ok-wrap";
+    b.setAttribute("data-path", lp.path);
+    b.innerHTML = '<span class="usda-ok-badge">\u2713 USDA Eligible Area</span><span class="usda-ok-note">Based on USDA\'s eligibility map. Buyer income limits also apply.</span>';
+    spot.parentNode.insertBefore(b, spot.nextSibling);
+  }
   function listingPage() {
     var path = location.pathname;
-    // Remove a badge left over from a different listing.
     var old = document.querySelector(".usda-ok-wrap");
     if (old && old.getAttribute("data-path") !== path) old.remove();
+    if (lp.path === path) { placeBadge(); return; }
     var a1 = document.querySelector(".sidx-address-1"), a2 = document.querySelector(".sidx-address-2");
-    if (!a1 || !a2 || listingPath === path) return;
+    if (!a1 || !a2) return;
+    var line1 = a1.textContent.trim(), line2 = a2.textContent.trim();
+    // Wait until the full address (with state and ZIP) for THIS listing is on the page.
+    if (!/\b[A-Z]{2}\b.*\d{5}/i.test(line2)) return;
     var info = fromHref(path);
-    // Wait until the page shows the address that matches the web address.
-    if (info && norm(a1.textContent).indexOf(norm(info.street).split(" ")[0]) !== 0) return;
-    listingPath = path;
-    var address = a1.textContent.trim() + ", " + a2.textContent.trim();
-    enqueue({ address: address, city: info ? info.city : "", done: function () {
-      if (location.pathname !== path || document.querySelector(".usda-ok-wrap")) return;
-      var h = document.querySelector(".sidx-address-1");
-      if (!h) return;
-      var spot = h.closest("h1") || h;
-      var b = document.createElement("div");
-      b.className = "usda-ok-wrap";
-      b.setAttribute("data-path", path);
-      b.innerHTML = '<span class="usda-ok-badge">✓ USDA Eligible Area</span><span class="usda-ok-note">Based on USDA\'s eligibility map. Buyer income limits also apply.</span>';
-      spot.parentNode.insertBefore(b, spot.nextSibling);
-    } });
+    if (info && norm(line1).indexOf(norm(info.street).split(" ")[0]) !== 0) return;
+    lp = { path: path, result: "pending", tries: lp.path === path ? lp.tries : 0 };
+    check(line1 + ", " + line2, info ? info.city : "").then(function (v) {
+      if (lp.path !== path) return;
+      if (v === null && lp.tries < 2) { lp.tries++; lp.path = ""; setTimeout(scan, 4000); return; }
+      lp.result = v;
+      placeBadge();
+    });
   }
 
   function scan() {

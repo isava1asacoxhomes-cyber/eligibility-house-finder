@@ -211,12 +211,18 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 .atom-logo .l4 { transform: translateZ(-12px); opacity: .7; }
 .atom-logo .lglow { inset: auto; left: -7.05%; top: -12.7%; width: 114.1%; height: 125.4%; transform: translateZ(-14px); opacity: .55; }
 .orbit { position: absolute; inset: 0; transform-style: preserve-3d; }
-.o1 { transform: rotateX(72deg); }
-.o2 { transform: rotateX(72deg) rotateY(60deg); }
-.o3 { transform: rotateX(72deg) rotateY(-60deg); }
-.ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(0,240,255,.4); transform-style: preserve-3d; animation: ring-spin 4s linear infinite; }
-.o2 .ring { border-color: rgba(162,89,255,.5); animation-duration: 5.5s; animation-direction: reverse; }
-.o3 .ring { border-color: rgba(255,61,242,.42); animation-duration: 7s; }
+.o1 { transform: rotateX(72deg); animation: orbit-turn-1 26s linear infinite; }
+.o2 { transform: rotateX(72deg) rotateY(60deg); animation: orbit-turn-2 32s linear infinite; }
+.o3 { transform: rotateX(72deg) rotateY(-60deg); animation: orbit-turn-3 38s linear infinite reverse; }
+@keyframes orbit-turn-1 { from { transform: rotateY(0) rotateX(72deg); } to { transform: rotateY(360deg) rotateX(72deg); } }
+@keyframes orbit-turn-2 { from { transform: rotateZ(0) rotateX(72deg) rotateY(60deg); } to { transform: rotateZ(360deg) rotateX(72deg) rotateY(60deg); } }
+@keyframes orbit-turn-3 { from { transform: rotateZ(0) rotateX(72deg) rotateY(-60deg); } to { transform: rotateZ(360deg) rotateX(72deg) rotateY(-60deg); } }
+.ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(0,240,255,.65); transform-style: preserve-3d; animation: ring-spin 4s linear infinite; }
+.ring::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, transparent 82%, rgba(0,240,255,.45) 91.5%, transparent 100%); }
+.o2 .ring::before { background: radial-gradient(closest-side, transparent 82%, rgba(162,89,255,.5) 91.5%, transparent 100%); }
+.o3 .ring::before { background: radial-gradient(closest-side, transparent 82%, rgba(255,61,242,.45) 91.5%, transparent 100%); }
+.o2 .ring { border-color: rgba(162,89,255,.75); animation-duration: 5.5s; animation-direction: reverse; }
+.o3 .ring { border-color: rgba(255,61,242,.7); animation-duration: 7s; }
 .electron { position: absolute; top: -10px; left: 50%; width: 20px; height: 20px; margin-left: -10px; transform-style: preserve-3d; transform: rotateX(-90deg); }
 .electron::before, .electron::after { content: ""; position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: radial-gradient(circle, rgba(0,240,255,.75) 0 22%, rgba(0,240,255,.35) 42%, transparent 70%); pointer-events: none; }
 .o2 .electron::before, .o2 .electron::after { background: radial-gradient(circle, rgba(162,89,255,.8) 0 22%, rgba(162,89,255,.38) 42%, transparent 70%); }
@@ -238,4 +244,4 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 @keyframes logo-sway { 0%,100% { transform: translateY(0) rotateY(-28deg); } 50% { transform: translateY(-10px) rotateY(28deg); } }
 @keyframes atom-tilt { 0%,100% { transform: rotateX(8deg) rotateZ(-4deg); } 50% { transform: rotateX(-6deg) rotateZ(4deg); } }
 @media (max-width: 860px) { .atom-stage { display: none; } }
-@media (prefers-reduced-motion: reduce) { .atom, .atom-logo, .ring, .cube { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .atom, .atom-logo, .ring, .cube, .orbit { animation: none; } }

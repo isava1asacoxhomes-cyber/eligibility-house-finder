@@ -1,4 +1,4 @@
-// Eligibility House Finder: price range math + matching homes.
+// Eligibility House Finder: USDA price range math, USDA address checks and bulk checks.
 
 (function () {
   "use strict";
@@ -13,7 +13,9 @@
     return (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
   }
 
-  // Returns the highest home price that fits the lender guidelines.
+  // USDA loan: highest home price that fits USDA's limits.
+  // Payment (with tax and insurance) up to 29% of income, all debts up to 41%.
+  // The 1% upfront fee is added to the loan. The 0.35% yearly fee is paid monthly.
   function estimate(input, cfg) {
     var income = input.income, debts = input.debts || 0, down = input.down || 0;
     var monthlyIncome = income / 12;
@@ -22,118 +24,41 @@
       monthlyIncome * cfg.totalDebtRatio - debts
     );
     if (budget <= 0) {
-      return { maxPrice: 0, monthly: 0, loan: 0, downPct: 0, budget: 0 };
+      return { maxPrice: 0, monthly: 0, loan: 0, upfrontFee: 0, annualFeeMonthly: 0, down: down, budget: 0 };
     }
     var f = paymentFactor(input.rate, cfg.loanYears);
     var t = (cfg.propertyTaxRate + cfg.insuranceRate) / 12;
-
-    // payment = (f + pmi) * (price - down) + t * price  -> solve for price
-    function solve(pmi) {
-      return (budget + (f + pmi) * down) / (f + pmi + t);
-    }
-    var price = solve(0);
-    if (down / price < 0.2) price = solve(cfg.pmiRate / 12);
-    price = Math.max(price, down); // never below cash on hand
-
-    var loan = Math.max(price - down, 0);
-    var pmi = down / price < 0.2 ? cfg.pmiRate / 12 : 0;
-    var monthly = (f + pmi) * loan + t * price;
+    var k = (f + cfg.usdaAnnualFee / 12) * (1 + cfg.usdaUpfrontFee);
+    // payment = k * (price - down) + t * price  -> solve for price
+    var price = Math.max((budget + k * down) / (k + t), down);
+    price = Math.floor(price / 1000) * 1000;
+    var base = Math.max(price - down, 0);
+    var loan = base * (1 + cfg.usdaUpfrontFee);
     return {
-      maxPrice: Math.floor(price / 1000) * 1000,
-      monthly: monthly,
+      maxPrice: price,
+      monthly: k * base + t * price,
       loan: loan,
-      downPct: price > 0 ? down / price : 0,
+      upfrontFee: base * cfg.usdaUpfrontFee,
+      annualFeeMonthly: loan * cfg.usdaAnnualFee / 12,
+      down: down,
       budget: budget
     };
   }
 
-  // Sorts homes into "fits" and "stretch" and drops the rest.
-  function matchHomes(homes, maxPrice, filters, cfg) {
-    var stretchCap = maxPrice * (1 + cfg.stretchPercent);
-    return homes
-      .filter(function (h) {
-        return h.price <= stretchCap &&
-          h.beds >= (filters.beds || 0) &&
-          (!filters.area || h.area === filters.area);
-      })
-      .map(function (h) {
-        return Object.assign({}, h, { fit: h.price <= maxPrice ? "fits" : "stretch" });
-      })
-      .sort(function (a, b) { return b.price - a.price; });
-  }
-
-  // Lets the math be tested outside the browser.
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { estimate: estimate, matchHomes: matchHomes, paymentFactor: paymentFactor };
+    module.exports = { estimate: estimate, paymentFactor: paymentFactor };
     return;
   }
 
   // ---------- Page ----------
 
   var cfg = window.SITE_CONFIG;
-  var homes = [];
-  var usingSample = !cfg.listingsUrl;
   var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   var $ = function (id) { return document.getElementById(id); };
-
-  function loadHomes() {
-    var url = cfg.listingsUrl || "data/sample-homes.json";
-    return fetch(url)
-      .then(function (r) {
-        if (!r.ok) throw new Error("Listings returned " + r.status);
-        return r.json();
-      })
-      .catch(function () {
-        // If the live feed is down, fall back to the sample homes so the page still works.
-        usingSample = true;
-        return fetch("data/sample-homes.json").then(function (r) { return r.json(); });
-      })
-      .then(function (list) {
-        homes = list;
-        var areas = Array.from(new Set(list.map(function (h) { return h.area; }))).sort();
-        var select = $("area");
-        areas.forEach(function (a) {
-          var o = document.createElement("option");
-          o.value = a; o.textContent = a;
-          select.appendChild(o);
-        });
-      });
-  }
 
   function num(id) {
     var v = parseFloat($(id).value);
     return isNaN(v) ? 0 : v;
-  }
-
-  function homeCard(h) {
-    var card = document.createElement("article");
-    card.className = "home " + h.fit;
-    var photo = document.createElement("div");
-    photo.className = "photo";
-    if (h.photo) {
-      photo.style.backgroundImage = "url('" + encodeURI(h.photo) + "')";
-    } else {
-      photo.textContent = "◆";
-    }
-    var tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = h.fit === "fits" ? "Fits budget" : "Stretch";
-    photo.appendChild(tag);
-
-    var body = document.createElement("div");
-    body.className = "home-body";
-    var price = document.createElement("div");
-    price.className = "price";
-    price.textContent = money.format(h.price);
-    var title = document.createElement("div");
-    title.className = "title";
-    title.textContent = h.title + " · " + h.area;
-    var meta = document.createElement("div");
-    meta.className = "meta";
-    meta.textContent = h.beds + " bd · " + h.baths + " ba" + (h.sqft ? " · " + h.sqft.toLocaleString() + " sq ft" : "");
-    body.append(price, title, meta);
-    card.append(photo, body);
-    return card;
   }
 
   function run(e) {
@@ -155,7 +80,7 @@
     $("max-price").textContent = "Up to " + money.format(res.maxPrice);
     $("monthly").textContent = money.format(res.monthly);
     $("loan").textContent = money.format(res.loan);
-    $("down-pct").textContent = (res.downPct * 100).toFixed(1) + "%";
+    $("down-amt").textContent = res.down > 0 ? money.format(res.down) : "$0";
     $("result").classList.remove("hidden");
 
     $("cta-price").textContent = "Tip: set the max price to " + money.format(res.maxPrice) + " in the search below.";

@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eligibility House Finder | See the homes you qualify for</title>
-  <meta name="claude:search" content="A home buyer tool with two checks. Paste a property address to see if it sits in a USDA eligible area using the official USDA map, then enter income, debts and down payment to see an estimated max home price plus a bulk USDA check for a pasted list of addresses and a window of live MLS listings. Dark futuristic look with neon cyan and violet glow. Also known as a USDA eligibility lookup or mortgage affordability calculator.">
-  <meta name="description" content="Enter your income, debts and down payment to see your estimated price range and the homes that fit it.">
+  <meta name="claude:search" content="A home buyer tool with two checks. Paste a property address to see if it sits in a USDA eligible area using the official USDA map, then enter income and debts to see an estimated max USDA home price plus a bulk USDA check for a pasted list of addresses and a window of live MLS listings. Dark futuristic look with neon cyan and violet glow. Also known as a USDA eligibility lookup or mortgage affordability calculator.">
+  <meta name="description" content="Agent tool for USDA loans: check USDA eligible areas for one address or a list, estimate a buyer's USDA price range, and browse live listings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
@@ -25,7 +25,7 @@
     <section class="hero">
       <p class="eyebrow">Eligibility scan</p>
       <h1>Find the homes<br><span class="accent">you qualify for.</span></h1>
-      <p class="lead">Check USDA eligibility for one address or a whole list, estimate a buyer's price range, and browse live MLS listings. All in one place.</p>
+      <p class="lead">Check USDA eligibility for one address or a whole list, estimate a buyer's USDA price range, and browse live MLS listings. All in one place.</p>
       <a class="btn" href="#usda">Start checking</a>
     </section>
 
@@ -66,7 +66,8 @@
     </section>
 
     <section id="check" class="panel">
-      <h2>Your numbers</h2>
+      <h2>USDA price checker</h2>
+      <p class="sub">Enter the buyer's numbers to see the highest price they could buy with a USDA loan. No down payment needed.</p>
       <form id="scan-form" novalidate>
         <div class="fields">
           <label>Yearly household income
@@ -76,27 +77,28 @@
             <div class="input-wrap"><span>$</span><input id="debts" type="number" min="0" step="50" placeholder="400"></div>
             <small>Car, student loans, credit card minimums</small>
           </label>
-          <label>Down payment saved
-            <div class="input-wrap"><span>$</span><input id="down" type="number" min="0" step="500" placeholder="10000"></div>
+          <label>Down payment (optional)
+            <div class="input-wrap"><span>$</span><input id="down" type="number" min="0" step="500" placeholder="0"></div>
+            <small>USDA loans don't require one</small>
           </label>
           <label>Interest rate
             <div class="input-wrap"><input id="rate" type="number" min="0" max="20" step="0.125" value="6.5"><span>%</span></div>
           </label>
         </div>
         <p id="form-error" class="error" role="alert"></p>
-        <button class="btn" type="submit">Run scan</button>
+        <button class="btn" type="submit">Check price range</button>
       </form>
     </section>
 
     <section id="result" class="panel result hidden" aria-live="polite">
-      <p class="eyebrow">Estimated price range</p>
+      <p class="eyebrow">Estimated USDA price range</p>
       <div class="range"><span id="max-price">$0</span></div>
       <div class="stats">
         <div><span class="stat-label">Monthly payment</span><span id="monthly" class="stat">$0</span></div>
-        <div><span class="stat-label">Loan amount</span><span id="loan" class="stat">$0</span></div>
-        <div><span class="stat-label">Down payment</span><span id="down-pct" class="stat">0%</span></div>
+        <div><span class="stat-label">Loan with 1% fee</span><span id="loan" class="stat">$0</span></div>
+        <div><span class="stat-label">Down payment</span><span id="down-amt" class="stat">$0</span></div>
       </div>
-      <p class="fine">Payment includes principal, interest, estimated property tax, insurance, and mortgage insurance when the down payment is under 20%. This is an estimate, not a loan approval. Talk to a lender to get pre-approved.</p>
+      <p class="fine">Uses USDA loan rules: house payment up to 29% of income and all debts up to 41%. Payment includes principal, interest, the 0.35% USDA yearly fee, estimated property tax and insurance. The 1% USDA upfront fee is added to the loan. The buyer's household income must also be under USDA's limit for the county. Check it on the <a href="https://eligibility.sc.egov.usda.gov/eligibility/welcomeAction.do" target="_blank" rel="noopener">USDA eligibility site</a> under "Single Family Housing Guaranteed". This is an estimate, not a loan approval.</p>
     </section>
 
     <section id="homes" class="panel listings">
@@ -113,7 +115,7 @@
     <p>Equal Housing Opportunity. Listing info is deemed reliable but not guaranteed. Estimates are for information only.</p>
   </footer>
 
-  <script src="config.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="config.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

@@ -359,7 +359,7 @@
     var atom = stage.querySelector(".atom");
     var orbs = [].slice.call(stage.querySelectorAll(".orbit")).map(function (orbit, i) {
       var img = document.createElement("img");
-      img.src = "assets/glasshouse-icon.png"; img.alt = ""; img.className = "orb-icon g" + (i + 1);
+      img.src = "assets/glasshouse-icon.png?v=2"; img.alt = ""; img.className = "orb-icon g" + (i + 1);
       stage.appendChild(img);
       return { orbit: orbit, ring: orbit.querySelector(".ring"), img: img };
     });

@@ -209,9 +209,9 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 }
 
 /* 3D Asa Cox logo with orbiting atoms (bottom of Live Listings) */
-.atom-stage { background: radial-gradient(circle at 50% 50%, rgba(0,240,255,.14), rgba(162,89,255,.07) 22%, transparent 45%); display: flex; justify-content: center; align-items: center; height: 380px; margin-top: 24px; perspective: 1100px; overflow: hidden; }
-.atom { position: relative; width: 340px; height: 340px; transform-style: preserve-3d; animation: atom-tilt 14s ease-in-out infinite; }
-.atom-logo { position: absolute; left: 50%; top: 50%; width: 210px; height: 117px; margin: -58px 0 0 -105px; transform-style: preserve-3d; animation: logo-sway 7s ease-in-out infinite; }
+.atom-stage { background: radial-gradient(circle at 50% 50%, rgba(0,240,255,.14), rgba(162,89,255,.07) 22%, transparent 45%); display: flex; justify-content: center; align-items: center; height: 260px; margin-top: 14px; perspective: 900px; overflow: hidden; }
+.atom { position: relative; width: 230px; height: 230px; transform-style: preserve-3d; animation: atom-tilt 14s ease-in-out infinite; }
+.atom-logo { position: absolute; left: 50%; top: 50%; width: 150px; height: 83px; margin: -42px 0 0 -75px; transform-style: preserve-3d; animation: logo-sway 7s ease-in-out infinite; }
 .atom-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .atom-logo .l0 { transform: translateZ(0); }
 .atom-logo .l1 { transform: translateZ(-3px); }
@@ -226,11 +226,11 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(0,240,255,.4); transform-style: preserve-3d; animation: ring-spin 4s linear infinite; }
 .o2 .ring { border-color: rgba(162,89,255,.5); animation-duration: 5.5s; animation-direction: reverse; }
 .o3 .ring { border-color: rgba(255,61,242,.42); animation-duration: 7s; }
-.electron { position: absolute; top: -17px; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: radial-gradient(circle, #fff 0 18%, #00f0ff 30%, rgba(0,240,255,.35) 50%, transparent 70%); transform: rotateX(-90deg); }
+.electron { position: absolute; top: -14px; left: 50%; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: radial-gradient(circle, #fff 0 18%, #00f0ff 30%, rgba(0,240,255,.35) 50%, transparent 70%); transform: rotateX(-90deg); }
 .o2 .electron { background: radial-gradient(circle, #fff 0 18%, #a259ff 30%, rgba(162,89,255,.35) 50%, transparent 70%); }
 .o3 .electron { background: radial-gradient(circle, #fff 0 18%, #ff3df2 30%, rgba(255,61,242,.35) 50%, transparent 70%); }
 @keyframes ring-spin { to { transform: rotateZ(360deg); } }
 @keyframes logo-sway { 0%,100% { transform: translateY(0) rotateY(-28deg); } 50% { transform: translateY(-10px) rotateY(28deg); } }
 @keyframes atom-tilt { 0%,100% { transform: rotateX(8deg) rotateZ(-4deg); } 50% { transform: rotateX(-6deg) rotateZ(4deg); } }
-@media (max-width: 600px) { .atom-stage { height: 300px; } .atom { width: 250px; height: 250px; } .atom-logo { width: 160px; height: 89px; margin: -44px 0 0 -80px; } .electron { width: 26px; height: 26px; margin-left: -13px; top: -13px; } }
+@media (max-width: 860px) { .atom-stage { display: none; } }
 @media (prefers-reduced-motion: reduce) { .atom, .atom-logo, .ring { animation: none; } }

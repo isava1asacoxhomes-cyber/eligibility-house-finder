@@ -17,7 +17,7 @@
   if (agent) {
     document.documentElement.className += " usda-agent-mode";
     var as = document.createElement("style");
-    as.textContent = ".usda-agent-mode header.elementor-location-header,.usda-agent-mode footer.elementor-location-footer,.usda-agent-mode .onetap-container-toggle,.usda-agent-mode #onetap-toolbar-panel,.usda-agent-mode #ast-scroll-top,.usda-agent-mode .usda-ok-btn{display:none!important}.usda-agent-mode .site-content article.page{padding-top:0!important}.usda-agent-mode .sidx-main-app-body{padding-top:12px!important}.usda-agent-mode .sidx-search-grid__map{display:none!important}.usda-agent-mode .sidx-search-result-grid-item:not([data-usda=yes]),.usda-agent-mode .sidx-search-result-list-item:not([data-usda=yes]){display:none!important}.usda-agent-mode .sidx-grid>*:has(.sidx-search-result-grid-item):not(:has(.sidx-search-result-grid-item[data-usda=yes])){display:none!important}#usda-agent-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:12px;background:#0b0f1c;color:#e8ecff;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);border:1px solid #1f9d55}#usda-agent-bar.busy{border-color:#ffb547}";
+    as.textContent = ".usda-agent-mode header.elementor-location-header,.usda-agent-mode footer.elementor-location-footer,.usda-agent-mode .onetap-container-toggle,.usda-agent-mode #onetap-toolbar-panel,.usda-agent-mode #ast-scroll-top,.usda-agent-mode .usda-ok-btn{display:none!important}.usda-agent-mode .site-content article.page{padding-top:0!important}.usda-agent-mode .sidx-main-app-body{padding-top:12px!important}.usda-agent-mode .sidx-search-grid__map{display:none!important}.usda-agent-mode .sidx-search-result-grid-item:not([data-usda=yes]),.usda-agent-mode .sidx-search-result-list-item:not([data-usda=yes]){display:none!important}.usda-agent-mode .sidx-grid>*:has(.sidx-search-result-grid-item):not(:has(.sidx-search-result-grid-item[data-usda=yes])){display:none!important}#usda-agent-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:12px;background:#0b0f1c;color:#e8ecff;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);border:1px solid #1f9d55}#usda-agent-bar.busy{border-color:#ffb547}#usda-agent-bar.none{border-color:#e74c3c}";
     document.head.appendChild(as);
   }
   // Badge styles
@@ -160,13 +160,17 @@
     var done = 0, yes = 0;
     cards.forEach(function (c) { var v = c.getAttribute("data-usda"); if (v) done++; if (v === "yes") yes++; });
     if (!el) { el = document.createElement("div"); el.id = "usda-agent-bar"; document.body.appendChild(el); }
-    var busy = done < cards.length;
-    el.className = busy ? "busy" : "";
-    el.textContent = busy
-      ? "Checking USDA eligibility: " + done + " of " + cards.length + " homes on this page. " + yes + " eligible so far..."
-      : yes
-        ? "\u2713 Showing " + yes + " USDA eligible home" + (yes === 1 ? "" : "s") + " out of " + cards.length + " on this page. Use the page numbers to see more."
-        : "No USDA eligible homes on this page. Try the next page, or search a smaller town or rural area.";
+    var busy = done < cards.length, total = cards.length, tip = " For any address, use the USDA check at the top of the tool.";
+    var msg;
+    if (busy) msg = "Checking USDA eligibility: " + done + " of " + total + " homes on this page. " + yes + " eligible so far...";
+    else if (yes) msg = "\u2713 Showing " + yes + " USDA eligible home" + (yes === 1 ? "" : "s") + " out of " + total + (total > 5 ? " on this page. Use the page numbers to see more." : ".");
+    else if (total === 1) msg = cards[0].getAttribute("data-usda") === "no"
+      ? "\u2715 This home is not in a USDA eligible area, so it's hidden." + tip
+      : "\u2715 We couldn't check this home's address (often land with no house number), so it's hidden." + tip;
+    else if (total <= 5) msg = "\u2715 None of these " + total + " homes are in a USDA eligible area, so they're hidden." + tip;
+    else msg = "No USDA eligible homes on this page. Try the next page, or search a smaller town or rural area.";
+    el.className = busy ? "busy" : yes ? "" : "none";
+    el.textContent = msg;
   }
 
   function scan() {

@@ -200,8 +200,8 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 }
 
 /* 3D Asa Cox logo with orbiting atoms (bottom of Live Listings) */
-.atom-stage { background: radial-gradient(circle at 50% 50%, rgba(0,240,255,.14), rgba(162,89,255,.07) 22%, transparent 45%); display: flex; justify-content: center; align-items: center; height: 260px; margin-top: 14px; perspective: 900px; overflow: hidden; }
-.atom { position: relative; width: 230px; height: 230px; transform-style: preserve-3d; animation: atom-tilt 14s ease-in-out infinite; }
+.atom-stage { position: relative; background: radial-gradient(circle at 50% 50%, rgba(0,240,255,.14), rgba(162,89,255,.07) 22%, transparent 45%); display: flex; justify-content: center; align-items: center; height: 260px; margin-top: 14px; perspective: 900px; overflow: hidden; }
+.atom { position: relative; z-index: 2; width: 230px; height: 230px; transform-style: preserve-3d; animation: atom-tilt 14s ease-in-out infinite; }
 .atom-logo { position: absolute; left: 50%; top: 50%; width: 150px; height: 83px; margin: -42px 0 0 -75px; transform-style: preserve-3d; animation: logo-sway 7s ease-in-out infinite; }
 .atom-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .atom-logo .l0 { transform: translateZ(0); }
@@ -224,27 +224,11 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 .o2 .ring { border-color: rgba(162,89,255,.75); animation-duration: 5.5s; animation-direction: reverse; }
 .o3 .ring { border-color: rgba(255,61,242,.7); animation-duration: 7s; }
 .electron { position: absolute; top: -12px; left: 50%; width: 24px; height: 24px; margin-left: -12px; transform-style: preserve-3d; transform: rotateX(-90deg); }
-.electron::before, .electron::after { content: ""; position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: radial-gradient(circle, rgba(0,240,255,.75) 0 22%, rgba(0,240,255,.35) 42%, transparent 70%); pointer-events: none; }
-.o2 .electron::before, .o2 .electron::after { background: radial-gradient(circle, rgba(162,89,255,.8) 0 22%, rgba(162,89,255,.38) 42%, transparent 70%); }
-.o3 .electron::before, .o3 .electron::after { background: radial-gradient(circle, rgba(255,61,242,.75) 0 22%, rgba(255,61,242,.35) 42%, transparent 70%); }
-.electron::after { transform: rotateY(90deg); }
-.cube { position: absolute; inset: 0; transform-style: preserve-3d; animation: cube-spin 3s linear infinite; }
-.o2 .cube { animation-duration: 3.8s; animation-direction: reverse; }
-.o3 .cube { animation-duration: 4.6s; }
-.cube i { position: absolute; inset: 0; border: 1.5px solid #fff; box-sizing: border-box; opacity: .95;
-  background: linear-gradient(to top right, transparent calc(50% - .8px), #fff calc(50% - .8px) calc(50% + .8px), transparent calc(50% + .8px)), linear-gradient(to top right, #86d6ef 50%, #56c5e6 50%); }
-.cube .f1 { transform: translateZ(12px); }
-.cube .f2 { transform: rotateY(180deg) translateZ(12px); }
-.cube .f3 { transform: rotateY(90deg) translateZ(12px); }
-.cube .f4 { transform: rotateY(-90deg) translateZ(12px); }
-.cube .f5 { transform: rotateX(90deg) translateZ(12px); }
-.cube .f6 { transform: rotateX(-90deg) translateZ(12px); }
-@keyframes cube-spin { from { transform: rotateX(0) rotateY(0); } to { transform: rotateX(360deg) rotateY(720deg); } }
 @keyframes ring-spin { to { transform: rotateZ(360deg); } }
 @keyframes logo-sway { 0%,100% { transform: translateY(0) rotateY(-28deg); } 50% { transform: translateY(-10px) rotateY(28deg); } }
 @keyframes atom-tilt { 0%,100% { transform: rotateX(8deg) rotateZ(-4deg); } 50% { transform: rotateX(-6deg) rotateZ(4deg); } }
 @media (max-width: 860px) { .atom-stage { display: none; } }
-@media (prefers-reduced-motion: reduce) { .atom, .atom-logo, .ring, .cube, .orbit { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .atom, .atom-logo, .ring, .orbit { animation: none; } }
 
 /* Achieve Homeownership Info tab */
 .info h3 { font-family: "Orbitron", sans-serif; font-size: 1rem; letter-spacing: 0.04em; color: var(--cyan); margin: 30px 0 14px; }
@@ -259,3 +243,9 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 .info-alert { margin-top: 26px; padding: 16px 20px; border-radius: 14px; border: 1px solid rgba(255,181,71,.55); background: rgba(255,181,71,.08); }
 .info-alert h4 { margin-top: 0; color: #ffb547; }
 .info-alert p { margin: 0; }
+
+/* Glasshouse logo shapes that orbit the Asa Cox logo (placed by app.js) */
+.orb-icon { position: absolute; left: 0; top: 0; width: 30px; height: auto; pointer-events: none; z-index: 3; will-change: transform; filter: drop-shadow(0 0 6px rgba(0,240,255,.9)) drop-shadow(0 0 14px rgba(0,240,255,.5)); }
+.orb-icon.g2 { filter: drop-shadow(0 0 6px rgba(162,89,255,.95)) drop-shadow(0 0 14px rgba(162,89,255,.55)); }
+.orb-icon.g3 { filter: drop-shadow(0 0 6px rgba(255,61,242,.9)) drop-shadow(0 0 14px rgba(255,61,242,.5)); }
+.orb-icon.back { z-index: 1; opacity: .85; }

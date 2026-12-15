@@ -352,4 +352,31 @@
 
   $("usda-form").addEventListener("submit", runUsda);
   $("scan-form").addEventListener("submit", run);
+  // Glasshouse logo shapes ride the 3D rings but always face forward
+  (function () {
+    var stage = document.querySelector(".atom-stage");
+    if (!stage || !window.DOMMatrix || !window.requestAnimationFrame) return;
+    var atom = stage.querySelector(".atom");
+    var orbs = [].slice.call(stage.querySelectorAll(".orbit")).map(function (orbit, i) {
+      var img = document.createElement("img");
+      img.src = "assets/glasshouse-icon.png"; img.alt = ""; img.className = "orb-icon g" + (i + 1);
+      stage.appendChild(img);
+      return { orbit: orbit, ring: orbit.querySelector(".ring"), img: img };
+    });
+    function m(el) { var t = getComputedStyle(el).transform; return new DOMMatrix(t && t !== "none" ? t : undefined); }
+    function frame() {
+      if (stage.offsetParent !== null) {
+        var cx = atom.offsetLeft + atom.offsetWidth / 2, cy = atom.offsetTop + atom.offsetHeight / 2;
+        var R = atom.offsetWidth / 2, base = m(atom);
+        orbs.forEach(function (o) {
+          var p = base.multiply(m(o.orbit)).multiply(m(o.ring)).transformPoint(new DOMPoint(0, -R, 0));
+          var k = 900 / (900 - p.z);
+          o.img.style.transform = "translate(" + (cx + p.x * k) + "px," + (cy + p.y * k) + "px) translate(-50%,-50%) scale(" + (0.75 + 0.35 * k) + ")";
+          o.img.classList.toggle("back", p.z < 0);
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
 })();

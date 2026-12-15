@@ -159,15 +159,7 @@
     $("down-pct").textContent = (res.downPct * 100).toFixed(1) + "%";
     $("result").classList.remove("hidden");
 
-    var matches = matchHomes(homes, res.maxPrice, { beds: num("beds"), area: $("area").value }, cfg);
-    var grid = $("home-grid");
-    grid.innerHTML = "";
-    matches.forEach(function (h) { grid.appendChild(homeCard(h)); });
-    $("match-count").textContent = matches.length;
-    $("no-homes").classList.toggle("hidden", matches.length > 0);
-    $("source-note").textContent = usingSample
-      ? "Showing sample homes. Live listings will appear here once the IDX feed is connected."
-      : "Live listings from the MLS.";
+    $("cta-price").textContent = "up to " + money.format(res.maxPrice) + " ";
     $("homes").classList.remove("hidden");
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -294,5 +286,4 @@
 
   $("usda-form").addEventListener("submit", runUsda);
   $("scan-form").addEventListener("submit", run);
-  loadHomes();
 })();

@@ -17,7 +17,7 @@
   if (agent) {
     document.documentElement.className += " usda-agent-mode";
     var as = document.createElement("style");
-    as.textContent = ".usda-agent-mode header.elementor-location-header,.usda-agent-mode footer.elementor-location-footer,.usda-agent-mode .onetap-container-toggle,.usda-agent-mode #onetap-toolbar-panel,.usda-agent-mode #ast-scroll-top,.usda-agent-mode .usda-ok-btn{display:none!important}.usda-agent-mode .site-content article.page{padding-top:0!important}.usda-agent-mode .sidx-main-app-body{padding-top:12px!important}";
+    as.textContent = ".usda-agent-mode header.elementor-location-header,.usda-agent-mode footer.elementor-location-footer,.usda-agent-mode .onetap-container-toggle,.usda-agent-mode #onetap-toolbar-panel,.usda-agent-mode #ast-scroll-top,.usda-agent-mode .usda-ok-btn{display:none!important}.usda-agent-mode .site-content article.page{padding-top:0!important}.usda-agent-mode .sidx-main-app-body{padding-top:12px!important}.usda-agent-mode .sidx-search-grid__map{display:none!important}.usda-agent-mode .sidx-search-result-grid-item:not([data-usda=yes]),.usda-agent-mode .sidx-search-result-list-item:not([data-usda=yes]){display:none!important}.usda-agent-mode .sidx-grid>*:has(.sidx-search-result-grid-item):not(:has(.sidx-search-result-grid-item[data-usda=yes])){display:none!important}#usda-agent-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;padding:12px 16px;border-radius:12px;background:#0b0f1c;color:#e8ecff;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);border:1px solid #1f9d55}#usda-agent-bar.busy{border-color:#ffb547}";
     document.head.appendChild(as);
   }
   // Badge styles
@@ -75,21 +75,28 @@
   var queue = [], running = 0;
   function enqueue(job) { queue.push(job); pump(); }
   function pump() {
-    while (running < 3 && queue.length) {
+    while (running < (agent ? 6 : 3) && queue.length) {
       var job = queue.shift(); running++;
-      check(job.address, job.city).then(function (v) { if (v === true) job.done(); }).then(function () { running--; pump(); });
+      (function (job) {
+        check(job.address, job.city).then(function (v) {
+          if (job.card) job.card.setAttribute("data-usda", v === true ? "yes" : v === false ? "no" : "unsure");
+          if (v === true) job.done();
+        }).then(function () { running--; bar(); pump(); });
+      })(job);
     }
   }
 
-  var seen = typeof WeakSet === "function" ? new WeakSet() : null;
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); cardJob(e.target); } });
   }, { rootMargin: "300px" }) : null;
 
   function cardJob(card) {
     var a = card.querySelector('a[href*="/listing/"]'), info = a && fromHref(a.getAttribute("href"));
-    if (!info) return;
-    enqueue({ address: info.address, city: info.city, done: function () {
+    if (!info) { card.setAttribute("data-usda", "unsure"); bar(); return; }
+    // The photo label holds the full address with state and ZIP: use them when there.
+    var img = card.querySelector("img[alt]"), sz = img && /\b([A-Z]{2})\s+(\d{5})(?:-\d{4})?\s*$/.exec(img.getAttribute("alt") || "");
+    if (sz) info.address = info.street + ", " + info.city + ", " + sz[1] + " " + sz[2];
+    enqueue({ address: info.address, city: info.city, card: card, done: function () {
       var box = card.querySelector(".sidx-ribbons");
       if (!box) {
         // Most cards have no ribbon area yet: add one where Showcase puts it.
@@ -111,14 +118,16 @@
   // whenever Showcase redraws the page.
   var lp = { path: "", result: null, tries: 0 };
   function placeBadge() {
-    if (lp.path !== location.pathname || lp.result !== true || document.querySelector(".usda-ok-wrap")) return;
+    var want = lp.result === true || (agent && lp.result === false);
+    if (lp.path !== location.pathname || !want || document.querySelector(".usda-ok-wrap")) return;
     var h = document.querySelector(".sidx-address-1");
     if (!h) return;
     var spot = h.closest("h1") || h;
     var b = document.createElement("div");
     b.className = "usda-ok-wrap";
     b.setAttribute("data-path", lp.path);
-    b.innerHTML = '<span class="usda-ok-badge">\u2713 USDA Eligible Area</span><a class="usda-ok-btn" href="https://asacoxhomes.com/contact/">Ask about USDA</a><span class="usda-ok-note">Based on USDA\'s eligibility map. Buyer income limits also apply.</span>';
+    if (lp.result === false) b.innerHTML = '<span class="usda-ok-badge" style="background:#c0392b">\u2715 Not in a USDA eligible area</span>';
+    else b.innerHTML = '<span class="usda-ok-badge">\u2713 USDA Eligible Area</span><a class="usda-ok-btn" href="https://asacoxhomes.com/contact/">Ask about USDA</a><span class="usda-ok-note">Based on USDA\'s eligibility map. Buyer income limits also apply.</span>';
     spot.parentNode.insertBefore(b, spot.nextSibling);
   }
   function listingPage() {
@@ -142,11 +151,35 @@
     });
   }
 
+  // Agent tool: a bar at the bottom says how many homes were checked and kept.
+  function bar() {
+    if (!agent) return;
+    var cards = document.querySelectorAll(".sidx-search-result-grid-item, .sidx-search-result-list-item");
+    var el = document.getElementById("usda-agent-bar");
+    if (!cards.length) { if (el) el.remove(); return; }
+    var done = 0, yes = 0;
+    cards.forEach(function (c) { var v = c.getAttribute("data-usda"); if (v) done++; if (v === "yes") yes++; });
+    if (!el) { el = document.createElement("div"); el.id = "usda-agent-bar"; document.body.appendChild(el); }
+    var busy = done < cards.length;
+    el.className = busy ? "busy" : "";
+    el.textContent = busy
+      ? "Checking USDA eligibility: " + done + " of " + cards.length + " homes on this page. " + yes + " eligible so far..."
+      : yes
+        ? "\u2713 Showing " + yes + " USDA eligible home" + (yes === 1 ? "" : "s") + " out of " + cards.length + " on this page. Use the page numbers to see more."
+        : "No USDA eligible homes on this page. Try the next page, or search a smaller town or rural area.";
+  }
+
   function scan() {
     document.querySelectorAll(".sidx-search-result-grid-item, .sidx-search-result-list-item").forEach(function (card) {
-      if (seen) { if (seen.has(card)) return; seen.add(card); } else { if (card.dataset.usdaSeen) return; card.dataset.usdaSeen = "1"; }
-      if (io) io.observe(card); else cardJob(card);
+      // Re-check if Showcase reused this card for a different home.
+      var a = card.querySelector('a[href*="/listing/"]'), href = a ? a.getAttribute("href") : "";
+      if (card.getAttribute("data-usda-href") === href) return;
+      card.setAttribute("data-usda-href", href);
+      card.removeAttribute("data-usda");
+      var old = card.querySelector(".usda-ok-ribbon"); if (old) old.remove();
+      if (io && !agent) io.observe(card); else cardJob(card);
     });
+    bar();
     listingPage();
   }
 

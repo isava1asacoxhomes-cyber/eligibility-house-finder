@@ -329,7 +329,7 @@
   // ---------- Tabs ----------
 
   // Old links (#bulk, #check, #homes ...) still open the right tab.
-  var tabOf = { usda: "usda", bulk: "usda", price: "price", check: "price", result: "price", listings: "listings", homes: "listings" };
+  var tabOf = { usda: "usda", bulk: "usda", price: "price", check: "price", result: "price", listings: "listings", homes: "listings", home: "home", homeownership: "home" };
   function showTab(name, push) {
     name = tabOf[name] || "usda";
     document.querySelectorAll(".tab").forEach(function (b) {

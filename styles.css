@@ -245,3 +245,17 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 @keyframes atom-tilt { 0%,100% { transform: rotateX(8deg) rotateZ(-4deg); } 50% { transform: rotateX(-6deg) rotateZ(4deg); } }
 @media (max-width: 860px) { .atom-stage { display: none; } }
 @media (prefers-reduced-motion: reduce) { .atom, .atom-logo, .ring, .cube, .orbit { animation: none; } }
+
+/* Achieve Homeownership Info tab */
+.info h3 { font-family: "Orbitron", sans-serif; font-size: 1rem; letter-spacing: 0.04em; color: var(--cyan); margin: 30px 0 14px; }
+.info > h3:first-child { margin-top: 0; }
+.info h4 { font-size: 0.95rem; letter-spacing: 0.03em; color: var(--text); margin: 22px 0 8px; }
+.info p, .info li { color: var(--muted); line-height: 1.65; }
+.info p { margin: 0 0 12px; }
+.info ul { margin: 0 0 12px; padding-left: 22px; }
+.info li { margin-bottom: 6px; }
+.info li strong { color: var(--text); }
+.info a { color: var(--cyan); }
+.info-alert { margin-top: 26px; padding: 16px 20px; border-radius: 14px; border: 1px solid rgba(255,181,71,.55); background: rgba(255,181,71,.08); }
+.info-alert h4 { margin-top: 0; color: #ffb547; }
+.info-alert p { margin: 0; }

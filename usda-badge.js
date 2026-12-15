@@ -5,6 +5,21 @@
    when the address is in a USDA eligible area. Shows nothing otherwise. */
 (function () {
   if (window.__usdaBadge) return; window.__usdaBadge = true;
+  // Agent tool mode: when this page is shown inside the agent tool (GitHub site),
+  // hide the website header, footer and buyer-only buttons. Normal visitors see no change.
+  var agent = false;
+  try {
+    if (window.top !== window.self) {
+      if (/[?&]agenttool=1\b/.test(location.search)) sessionStorage.setItem("usdaAgentTool", "1");
+      agent = sessionStorage.getItem("usdaAgentTool") === "1";
+    }
+  } catch (e) {}
+  if (agent) {
+    document.documentElement.className += " usda-agent-mode";
+    var as = document.createElement("style");
+    as.textContent = ".usda-agent-mode header.elementor-location-header,.usda-agent-mode footer.elementor-location-footer,.usda-agent-mode .onetap-container-toggle,.usda-agent-mode #onetap-toolbar-panel,.usda-agent-mode #ast-scroll-top,.usda-agent-mode .usda-ok-btn{display:none!important}.usda-agent-mode .site-content article.page{padding-top:0!important}.usda-agent-mode .sidx-main-app-body{padding-top:12px!important}";
+    document.head.appendChild(as);
+  }
   // Badge styles
   var st = document.createElement("style");
   st.textContent = ".usda-ok-ribbon{background:#1f9d55!important;color:#fff!important}\n.usda-ok-badge{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;padding:8px 14px;border-radius:999px;background:#1f9d55;color:#fff;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:.02em}\n.usda-ok-btn{display:inline-block;margin:10px 0 4px 10px;padding:8px 14px;border-radius:999px;border:2px solid #1f9d55;color:#1f9d55!important;background:#fff;text-decoration:none!important;font:600 14px/1.2 system-ui,sans-serif}\n.usda-ok-btn:hover{background:#1f9d55;color:#fff!important}\n.usda-ok-note{display:block;margin:2px 0 8px;color:#666;font:12px/1.4 system-ui,sans-serif}";

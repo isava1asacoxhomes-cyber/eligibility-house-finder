@@ -7,7 +7,7 @@
   if (window.__usdaBadge) return; window.__usdaBadge = true;
   // Badge styles
   var st = document.createElement("style");
-  st.textContent = ".usda-ok-ribbon{background:#1f9d55!important;color:#fff!important}\n.usda-ok-badge{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;padding:8px 14px;border-radius:999px;background:#1f9d55;color:#fff;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:.02em}\n.usda-ok-note{display:block;margin:2px 0 8px;color:#666;font:12px/1.4 system-ui,sans-serif}";
+  st.textContent = ".usda-ok-ribbon{background:#1f9d55!important;color:#fff!important}\n.usda-ok-badge{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;padding:8px 14px;border-radius:999px;background:#1f9d55;color:#fff;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:.02em}\n.usda-ok-btn{display:inline-block;margin:10px 0 4px 10px;padding:8px 14px;border-radius:999px;border:2px solid #1f9d55;color:#1f9d55!important;background:#fff;text-decoration:none!important;font:600 14px/1.2 system-ui,sans-serif}\n.usda-ok-btn:hover{background:#1f9d55;color:#fff!important}\n.usda-ok-note{display:block;margin:2px 0 8px;color:#666;font:12px/1.4 system-ui,sans-serif}";
   document.head.appendChild(st);
   var GEO = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress";
   var USDA = "https://rdgdwe.sc.egov.usda.gov/arcgis/rest/services/Eligibility/Eligibility/MapServer/4/query";
@@ -103,7 +103,7 @@
     var b = document.createElement("div");
     b.className = "usda-ok-wrap";
     b.setAttribute("data-path", lp.path);
-    b.innerHTML = '<span class="usda-ok-badge">\u2713 USDA Eligible Area</span><span class="usda-ok-note">Based on USDA\'s eligibility map. Buyer income limits also apply.</span>';
+    b.innerHTML = '<span class="usda-ok-badge">\u2713 USDA Eligible Area</span><a class="usda-ok-btn" href="https://asacoxhomes.com/contact/">Ask about USDA</a><span class="usda-ok-note">Based on USDA\'s eligibility map. Buyer income limits also apply.</span>';
     spot.parentNode.insertBefore(b, spot.nextSibling);
   }
   function listingPage() {

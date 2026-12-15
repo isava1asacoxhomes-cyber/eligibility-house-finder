@@ -230,6 +230,7 @@
     badge.textContent = text;
     $("usda-matched").textContent = matched ? "Matched address: " + matched : "";
     $("usda-choices").innerHTML = "";
+    $("usda-ask").classList.toggle("hidden", kind !== "yes");
     $("usda-result").classList.remove("hidden");
   }
 

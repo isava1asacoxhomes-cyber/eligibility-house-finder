@@ -158,3 +158,5 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.usda-ask{display:inline-block;margin-top:10px;text-decoration:none}

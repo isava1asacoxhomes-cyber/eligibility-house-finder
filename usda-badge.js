@@ -5,7 +5,7 @@
    when the address is in a USDA eligible area. Shows nothing otherwise. */
 (function () {
   if (window.__usdaBadge) return; window.__usdaBadge = true;
-  var RULES = { minPrice: 125000, maxPrice: 378999, maxSqft: 2000, maxAcres: 10, type: "Single Family Residence" };
+  var RULES = { minPrice: 125000, maxPrice: 324700, maxSqft: 2200, maxAcres: 10, type: "Single Family Residence" };
   // Agent tool mode: when this page is shown inside the agent tool (GitHub site),
   // hide the website header, footer and buyer-only buttons. Normal visitors see no change.
   var agent = false;
@@ -32,7 +32,7 @@
       };
     }
   }
-  // Agent tool home rules: single family, $125,000 to $378,999, up to 2,000 sq ft, up to 10 acres.
+  // Agent tool home rules: single family, $125,000 to $324,700 (USDA Direct area loan limit), up to 2,200 sq ft, up to 10 acres.
   function ruleSearch(body) {
     try {
       var j = JSON.parse(body);
@@ -96,10 +96,10 @@
     var desc = d.description || "", price = +d.price, types = (d.property_type || []).join(", ");
     var sqft = parseFloat(String(d.sqft || c["SqFt Above"] || "").replace(/,/g, "")), acres = parseFloat(d.acres);
     if (!(price >= RULES.minPrice)) return "priced under $125,000";
-    if (price > RULES.maxPrice) return "priced at $379,000 or more";
+    if (price > RULES.maxPrice) return "priced over $324,700 (the USDA loan limit)";
     if (types.indexOf(RULES.type) < 0) return "not a single family home";
     if (!(sqft > 0)) return "square feet not listed";
-    if (sqft > RULES.maxSqft) return "over 2,000 sq ft";
+    if (sqft > RULES.maxSqft) return "over 2,200 sq ft";
     if (acres > RULES.maxAcres) return "over 10 acres";
     if (/manufactured|mobile/i.test([c["Style"], c["Construction Details"], c["Foundation"], c["Property Sub Type"], types].join(" "))) return "a mobile or manufactured home";
     var pf = c["Pool Features"] || "", above = /above[\s-]?ground/i.test(pf);

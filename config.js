@@ -10,6 +10,7 @@ window.SITE_CONFIG = {
   usdaUpfrontFee: 0.01,   // 1% guarantee fee, added to the loan
   usdaAnnualFee: 0.0035,  // 0.35% yearly fee, paid monthly
   loanYears: 30,
+  maxHomePrice: 324700,  // USDA Direct area loan limit (Lake, Geauga, Ashtabula and most Ohio counties, effective 2-10-2026)
 
   // USDA check: Census turns the address into a map point, USDA's map says if
   // that point is inside an area that is NOT eligible.

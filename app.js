@@ -32,6 +32,9 @@
     // payment = k * (price - down) + t * price  -> solve for price
     var price = Math.max((budget + k * down) / (k + t), down);
     price = Math.floor(price / 1000) * 1000;
+    // Cap at the USDA loan limit so it matches Live Listings.
+    var affordable = price, capped = false;
+    if (cfg.maxHomePrice && price > cfg.maxHomePrice) { price = cfg.maxHomePrice; capped = true; }
     var base = Math.max(price - down, 0);
     var loan = base * (1 + cfg.usdaUpfrontFee);
     return {
@@ -41,7 +44,9 @@
       upfrontFee: base * cfg.usdaUpfrontFee,
       annualFeeMonthly: loan * cfg.usdaAnnualFee / 12,
       down: down,
-      budget: budget
+      budget: budget,
+      capped: capped,
+      affordable: affordable
     };
   }
 
@@ -81,6 +86,8 @@
     $("monthly").textContent = money.format(res.monthly);
     $("loan").textContent = money.format(res.loan);
     $("down-amt").textContent = res.down > 0 ? money.format(res.down) : "$0";
+    $("cap-note").textContent = res.capped ? "Capped at the USDA loan limit of " + money.format(cfg.maxHomePrice) + ". This buyer could afford about " + money.format(res.affordable) + ", but USDA Direct won't lend above the limit." : "";
+    $("cap-note").classList.toggle("hidden", !res.capped);
     $("result").classList.remove("hidden");
 
     $("cta-price").textContent = "Tip: set the max price to " + money.format(res.maxPrice) + " in the search below.";

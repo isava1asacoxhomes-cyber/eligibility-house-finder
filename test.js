@@ -24,4 +24,10 @@ assert.strictEqual(Math.round(d.budget * 100) / 100, 1562.5, "USDA 41% limit");
 assert(estimate({ income: 75000, debts: 400, down: 10000, rate: 6.5 }, cfg).maxPrice > r.maxPrice, "down payment helps");
 
 assert.strictEqual(estimate({ income: 30000, debts: 2000, down: 0, rate: 6.5 }, cfg).maxPrice, 0, "too much debt -> 0");
+// Cap at the USDA loan limit
+const big = estimate({ income: 200000, debts: 0, down: 0, rate: 6.5 }, cfg);
+assert.strictEqual(big.maxPrice, 324700, "capped at loan limit");
+assert(big.capped && big.affordable > 324700, "shows what they could afford");
+assert(big.monthly < big.budget, "capped payment is under budget");
+assert(!r.capped, "75k income not capped");
 console.log("All checks passed");

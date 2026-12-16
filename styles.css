@@ -249,3 +249,5 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 .orb-icon.g2 { filter: drop-shadow(0 0 6px rgba(162,89,255,.95)) drop-shadow(0 0 14px rgba(162,89,255,.55)); }
 .orb-icon.g3 { filter: drop-shadow(0 0 6px rgba(255,61,242,.9)) drop-shadow(0 0 14px rgba(255,61,242,.5)); }
 .orb-icon.back { z-index: 1; opacity: .85; }
+
+.cap-note{margin:-12px auto 20px;max-width:620px;color:#ffb35c;font-size:.9rem}

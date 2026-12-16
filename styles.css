@@ -251,3 +251,15 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 30
 .orb-icon.back { z-index: 1; opacity: .85; }
 
 .cap-note{margin:-12px auto 20px;max-width:620px;color:#ffb35c;font-size:.9rem}
+.talk{margin:18px 0 0;color:var(--text);font-weight:600}
+.talk a{color:var(--cyan);text-shadow:0 0 12px rgba(0,240,255,.4)}
+.result .talk{text-align:center}
+@media (max-width:640px){
+  .panel{padding:22px 16px;border-radius:16px;margin-bottom:20px}
+  .layout{padding-left:12px;padding-right:12px}
+  #homes .sub{font-size:.9rem}
+  .listings-frame{width:calc(100% + 32px);margin:0 -16px;border-radius:0;border-left:0;border-right:0;height:85vh}
+  .tab{padding:8px 4px;font-size:.72rem}
+  .tab-ico{width:24px;height:24px}
+  .side{margin:0 -12px;padding:8px 12px}
+}

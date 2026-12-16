@@ -86,7 +86,7 @@
     $("monthly").textContent = money.format(res.monthly);
     $("loan").textContent = money.format(res.loan);
     $("down-amt").textContent = res.down > 0 ? money.format(res.down) : "$0";
-    $("cap-note").textContent = res.capped ? "Capped at the USDA loan limit of " + money.format(cfg.maxHomePrice) + ". This buyer could afford about " + money.format(res.affordable) + ", but USDA Direct won't lend above the limit." : "";
+    $("cap-note").textContent = res.capped ? "Capped at the USDA loan limit of " + money.format(cfg.maxHomePrice) + ". You could afford about " + money.format(res.affordable) + ", but USDA Direct won't lend above the limit." : "";
     $("cap-note").classList.toggle("hidden", !res.capped);
     $("result").classList.remove("hidden");
 
